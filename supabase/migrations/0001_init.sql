@@ -3,17 +3,15 @@
 -- agency named in the request (header x-agency-id, set on the server). One agency can never read or
 -- write another agency's rows, even through a bug in the app, because Postgres enforces it.
 
-create extension if not exists pgcrypto;
-
 -- The agency for the current request. In this no-login pilot the server sets it; with logins it would
 -- come from the signed-in user's JWT claim instead, and the policies below would not change.
 create or replace function public.request_agency_id() returns uuid
-language sql stable as $$
+language sql stable set search_path = '' as $$
   select nullif(nullif(current_setting('request.headers', true), '')::json ->> 'x-agency-id', '')::uuid
 $$;
 
 create or replace function public.request_actor() returns text
-language sql stable as $$
+language sql stable set search_path = '' as $$
   select coalesce(nullif(current_setting('request.headers', true), '')::json ->> 'x-actor', '')
 $$;
 
@@ -185,7 +183,7 @@ create index decisions_item_idx on public.decisions (review_item_id, decided_at)
 -- Safety net in the database itself: a weekly run can refresh rank, signal and draft, but it can never
 -- change what the reviewer decided (status, approved text, rewritten text).
 create or replace function public.guard_review_items() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = '' as $$
 begin
   if public.request_actor() = 'run' and (
        new.status is distinct from old.status
@@ -201,7 +199,7 @@ create trigger review_items_guard before update on public.review_items
 
 -- Bulk-apply model results in one call (runs as the caller, so RLS still applies).
 create or replace function public.apply_classifications(items jsonb) returns int
-language sql security invoker as $$
+language sql security invoker set search_path = '' as $$
   with x as (
     select * from jsonb_to_recordset(items) as r(
       id uuid, function text, level text, placeable boolean,

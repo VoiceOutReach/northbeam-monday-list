@@ -1879,5 +1879,16 @@
   "city": "New York",
   "country": "US",
   "note": "Kept on purpose just outside the ICP, to show the filters dropping it"
+ },
+ {
+  "name": "Gigaton",
+  "ats": "ashby",
+  "token": "gigaton",
+  "industry": "other",
+  "stage": "A",
+  "headcount": 33,
+  "city": "London",
+  "country": "UK",
+  "note": "Kept on purpose just outside the ICP, to show the filters dropping it"
  }
 ]
