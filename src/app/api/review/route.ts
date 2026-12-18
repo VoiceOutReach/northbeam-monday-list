@@ -15,7 +15,7 @@ export async function GET(req: Request) {
     const [items, weeks, runs] = await Promise.all([
       client
         .from("review_items")
-        .select("id,rank,list,in_top,score_reason,signal_summary,signal_date,source_url,contact_name,contact_title,contact_reason,contact_source,check_first,draft_message,final_message,status,changed_since_approval,updated_at,companies(name,industry,stage,headcount,city,website),decisions(action,comment,new_message,decided_by,decided_at)")
+        .select("id,rank,list,in_top,score_reason,signal_summary,signal_date,source_url,contact_name,contact_title,contact_reason,contact_source,check_first,draft_message,draft_followup,final_message,status,changed_since_approval,updated_at,companies(name,industry,stage,headcount,city,website),decisions(action,comment,new_message,decided_by,decided_at)")
         .eq("week_of", weekOf)
         .eq("in_top", true)
         .order("rank"),
@@ -46,6 +46,7 @@ export async function GET(req: Request) {
         contact: { name: r.contact_name, title: r.contact_title, reason: r.contact_reason, source: r.contact_source },
         checkFirst: r.check_first ?? [],
         draftMessage: r.draft_message,
+        followUp: r.draft_followup,
         finalMessage: r.final_message,
         status: r.status,
         changedSinceApproval: r.changed_since_approval,
@@ -75,6 +76,7 @@ interface ReviewRow {
   contact_source: string | null;
   check_first: string[];
   draft_message: string;
+  draft_followup: string | null;
   final_message: string | null;
   status: string;
   changed_since_approval: boolean;

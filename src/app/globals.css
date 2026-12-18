@@ -580,6 +580,11 @@ button.tab.on .n {
   border-left: 3px solid var(--accent);
 }
 
+.note.step2 {
+  border-left-color: rgb(139 108 255 / 0.7);
+  margin-left: 18px;
+}
+
 .note-top {
   display: flex;
   justify-content: space-between;

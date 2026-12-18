@@ -17,6 +17,7 @@ type Item = {
   contact: { name: string | null; title: string | null; reason: string | null; source: string | null };
   checkFirst: string[];
   draftMessage: string;
+  followUp: string | null;
   finalMessage: string | null;
   status: Status;
   changedSinceApproval: boolean;
@@ -450,11 +451,19 @@ function Card({ item, name, now, delay, onDone }: { item: Item; name: string; no
 
       <div className="note">
         <div className="note-top">
-          <span className="eyebrow">LinkedIn note{item.finalMessage ? " · your version" : ""}</span>
+          <span className="eyebrow">Step 1 · connection request{item.finalMessage ? " · your version" : ""}</span>
           <span className={`count ${message.length > 300 ? "over" : ""}`}>{message.length}/300</span>
         </div>
         <p>{message}</p>
       </div>
+      {item.followUp && (
+        <div className="note step2">
+          <div className="note-top">
+            <span className="eyebrow">Step 2 · message, two days after they accept</span>
+          </div>
+          <p>{item.followUp}</p>
+        </div>
+      )}
 
       <div className={`panel ${mode === "rewrite" ? "open" : ""}`} inert={mode !== "rewrite"}>
         <div>

@@ -1890,5 +1890,93 @@
     "city": "London",
     "country": "UK",
     "note": "Kept on purpose just outside the ICP, to show the filters dropping it"
+  },
+  {
+    "name": "Hi Marley",
+    "ats": "greenhouse",
+    "token": "himarley",
+    "industry": "b2b_saas",
+    "stage": "B",
+    "headcount": 110,
+    "city": "Boston",
+    "country": "US",
+    "note": "Board checked 18 Dec 2026: open roles listed"
+  },
+  {
+    "name": "Lottie",
+    "ats": "ashby",
+    "token": "lottie",
+    "industry": "healthtech",
+    "stage": "B",
+    "headcount": 100,
+    "city": "London",
+    "country": "UK",
+    "note": "Board checked 18 Dec 2026: no open roles listed"
+  },
+  {
+    "name": "Wagestream",
+    "ats": "none",
+    "token": "",
+    "industry": "fintech",
+    "stage": "C",
+    "headcount": 250,
+    "city": "London",
+    "country": "UK",
+    "note": "Added 18 Dec 2026: fits the profile, but its careers page is not on Greenhouse, Ashby, Lever or Workable, so no roles are pulled. Size and stage are approximate."
+  },
+  {
+    "name": "Yonder",
+    "ats": "none",
+    "token": "",
+    "industry": "fintech",
+    "stage": "A",
+    "headcount": 80,
+    "city": "London",
+    "country": "UK",
+    "note": "Added 18 Dec 2026: fits the profile, but its careers page is not on Greenhouse, Ashby, Lever or Workable, so no roles are pulled. Size and stage are approximate."
+  },
+  {
+    "name": "Tembo",
+    "ats": "none",
+    "token": "",
+    "industry": "fintech",
+    "stage": "B",
+    "headcount": 100,
+    "city": "London",
+    "country": "UK",
+    "note": "Added 18 Dec 2026: fits the profile, but its careers page is not on Greenhouse, Ashby, Lever or Workable, so no roles are pulled. Size and stage are approximate."
+  },
+  {
+    "name": "Patchwork Health",
+    "ats": "none",
+    "token": "",
+    "industry": "healthtech",
+    "stage": "B",
+    "headcount": 150,
+    "city": "London",
+    "country": "UK",
+    "note": "Added 18 Dec 2026: fits the profile, but its careers page is not on Greenhouse, Ashby, Lever or Workable, so no roles are pulled. Size and stage are approximate."
+  },
+  {
+    "name": "Proximie",
+    "ats": "none",
+    "token": "",
+    "industry": "healthtech",
+    "stage": "C",
+    "headcount": 150,
+    "city": "London",
+    "country": "UK",
+    "note": "Added 18 Dec 2026: fits the profile, but its careers page is not on Greenhouse, Ashby, Lever or Workable, so no roles are pulled. Size and stage are approximate."
+  },
+  {
+    "name": "Peak AI",
+    "ats": "none",
+    "token": "",
+    "industry": "b2b_saas",
+    "stage": "C",
+    "headcount": 250,
+    "city": "Manchester",
+    "country": "UK",
+    "note": "Added 18 Dec 2026: fits the profile, but its careers page is not on Greenhouse, Ashby, Lever or Workable, so no roles are pulled. Size and stage are approximate."
   }
 ]

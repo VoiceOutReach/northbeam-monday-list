@@ -86,4 +86,6 @@ export interface Assessment {
   checkFirst: string[];
   contact: Contact | null;
   message: string | null;
+  /** Step 2, sent two days after the connection is accepted. */
+  followUp: string | null;
 }

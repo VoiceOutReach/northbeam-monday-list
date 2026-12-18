@@ -12,9 +12,9 @@ const BANNED: Array<[RegExp, string]> = [
 ];
 
 /** Problems with a message against the Part A copy rules. Empty means it passes. */
-export function lintMessage(msg: string): string[] {
+export function lintMessage(msg: string, maxChars: number | null = RULES.linkedinNoteMaxChars): string[] {
   const issues: string[] = [];
-  if (msg.length > RULES.linkedinNoteMaxChars) issues.push(`over ${RULES.linkedinNoteMaxChars} characters (${msg.length})`);
+  if (maxChars !== null && msg.length > maxChars) issues.push(`over ${maxChars} characters (${msg.length})`);
   if (!/\bAlex\s*$/.test(msg)) issues.push("does not sign off 'Alex'");
   for (const [re, why] of BANNED) if (re.test(msg)) issues.push(why);
   return issues;

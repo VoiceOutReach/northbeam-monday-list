@@ -21,13 +21,22 @@ On Vercel a cron calls `/api/run` every Monday at 06:00 UTC.
 
 ## What a run does
 
-1. **Pull** 172 seed companies' public job boards (Greenhouse, Ashby, Lever, Workable APIs). No login, no LinkedIn, no paid data.
+1. **Pull** the seed companies' public job boards (Greenhouse, Ashby, Lever, Workable APIs). No login, no LinkedIn, no paid data.
 2. **Classify** each new ad once: function, level, and whether Alex could place it. A free title filter drops obvious non-matches. The rest go to `gpt-5.4-nano` in batches of 8. Results are cached by a hash of the ad, so no ad is paid for twice.
 3. **Find signals** in code, not in the model: an open role posted in the last 30 days, a repost 21 or more days after the first post, or 4 or more roles in one function in 30 days.
 4. **Apply Alex's rules:** UK first, New York and Boston from week 3, 30 to 500 staff, Series A to C, three industries, Data Engineer only beside an ML role, no "Head of" roles, protected clients held out for 12 months after the last fee.
-5. **Rank, pick a contact, draft a message.** The score is one sentence on each card. Contacts are hiring managers only. Messages come from a template and a linter enforces the copy rules.
+5. **Rank, pick a contact, draft two messages.** The score is one sentence on each card. Contacts are hiring managers only. Alex's call notes say what works is a LinkedIn connection request, then a message two days after it is accepted, so each card has both: step 1 asks to connect, step 2 asks for the call. Both come from a template and a linter enforces the copy rules.
 
 First live run: 3,919 ads, 81 seconds, $0.06. Second run: 9 seconds, $0, no duplicates.
+
+## How the seed list was built
+
+180 companies in [src/data/seed-companies.json](src/data/seed-companies.json), 157 of them plausible Northbeam clients.
+
+1. I listed companies that match Alex's intake form: fintech, healthtech or B2B software, Series A to C, 30 to 500 staff, based in London, Manchester, New York or Boston. Sources were public funding news, VC portfolio job pages and companies already seen while researching Part A.
+2. For each, I looked for a public job board on Greenhouse, Ashby, Lever or Workable and checked the board was really that company. Sixteen name matches were the wrong company and were dropped.
+3. Industry, stage, size and city were typed by hand from public pages. Sizes are approximate.
+4. 23 companies are kept on purpose although they break a rule (too big, too late a stage, wrong industry, acquired). They prove the rules hold them out. Six plausible companies have no supported job board, so they are listed but no roles are pulled.
 
 ## Measured, not claimed
 

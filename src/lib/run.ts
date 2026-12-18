@@ -270,6 +270,7 @@ async function upsertReviewItems(client: SupabaseClient, agencyId: string, weekO
       contact_source: a.contact?.source ?? null,
       check_first: a.checkFirst,
       draft_message: a.message!,
+      draft_followup: a.followUp,
     };
     const ex = byCompany.get(a.company.id);
     if (!ex) {

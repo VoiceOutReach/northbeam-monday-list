@@ -74,10 +74,41 @@ export function draftMessage(company: Company, contact: Contact | null, signals:
   }
 
   const pitch = `I place senior ML engineers with ${segment} teams in ${market}.`;
-  const close = "Worth a short chat? Alex";
+  // Step 1 is a connection request, so it asks to connect. The ask for a call waits for step 2.
+  const close = "Open to connecting? Alex";
   let msg = `${first ? `${first}, ` : ""}${fact} ${pitch} ${close}`;
   if (msg.length > RULES.linkedinNoteMaxChars) msg = `${first ? `${first}, ` : ""}${fact} ${close}`;
   return msg;
 }
 
 export { lintMessage } from "./lint";
+
+/**
+ * Step 2: the message Alex sends two days after the connection is accepted (his call notes: "a LinkedIn
+ * connection request, then a message two days after acceptance"). It opens on a fact again, says what he
+ * does and how he charges, and makes the one ask. No fee figures and no promises.
+ */
+export function draftFollowUp(company: Company, contact: Contact | null, signals: Signal[]): string {
+  const first = contact?.name ? contact.name.split(/\s+/)[0] : null;
+  const lead = leadSignal(signals);
+  const openRoles = signals.filter((s) => s.type === "open_role");
+  const market = placeLabel(null, company.hqCity);
+  const day = (iso: string) => dayMonth(parseDate(iso)!);
+
+  let fact = `${company.name} is hiring in ${market}.`;
+  let offer = `I work only on senior and staff ML hires in ${market}, on a contingent fee.`;
+  if (lead?.type === "repost" && lead.posting) {
+    const firstUp = parseDate(lead.since ?? lead.posting.firstPostedAt ?? lead.posting.firstSeen);
+    const role = roleName(lead.posting.title);
+    fact = firstUp ? `${company.name}'s ${role} role first went up in ${monthName(firstUp, parseDate(lead.signalDate)!)} and is open again.` : `${company.name}'s ${role} role is open again.`;
+  } else if (lead?.type === "open_role" && lead.posting && openRoles.length > 1) {
+    const earliest = openRoles.map((s) => s.signalDate).sort()[0];
+    fact = `${company.name} has had ${roleCount(openRoles)} open since ${day(earliest)}.`;
+  } else if (lead?.type === "open_role" && lead.posting) {
+    fact = `${company.name}'s ${roleName(lead.posting.title)} role has been open since ${day(lead.signalDate)}.`;
+  } else if (lead?.type === "volume" && lead.count && lead.since && lead.fn) {
+    fact = `${company.name} has posted ${lead.count} ${FN_LABEL[lead.fn]} roles since ${day(lead.since)}.`;
+    if (lead.fn !== "ml") offer = `If a senior ML hire is next, that is all I work on in ${market}, on a contingent fee.`;
+  }
+  return `${first ? `${first}, ` : ""}${fact} ${offer} Would 15 minutes this week be useful? Alex`;
+}

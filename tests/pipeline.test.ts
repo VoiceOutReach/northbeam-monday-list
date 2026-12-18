@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { assessCompany, topN } from "@/lib/assess";
-import { draftMessage } from "@/lib/copy";
+import { draftFollowUp, draftMessage } from "@/lib/copy";
 import { lintMessage } from "@/lib/lint";
 import { mergeBoard } from "@/lib/merge";
 import { detectSignals, effectivePlaceable } from "@/lib/signals";
@@ -170,6 +170,17 @@ describe("first messages follow the Part A copy rules", () => {
     expect(m).toContain("Grow posted a remote Machine Learning Engineer role on 7 December.");
     expect(m).toContain("healthtech teams in New York.");
     expect(lintMessage(m)).toEqual([]);
+  });
+  it("step 1 asks to connect; step 2 opens on a fact, states the terms and asks for the call", () => {
+    const old = posting({ status: "closed", postedAt: "2026-02-20", firstPostedAt: "2026-02-20" });
+    const again = posting({ postedAt: "2026-12-07", firstPostedAt: "2026-12-07" });
+    const signals = detectSignals(c, [old, again], RUN, WEEK);
+    const who = { name: "Sam Lee", title: "CTO", reason: "", source: null };
+    expect(draftMessage(c, who, signals)).toMatch(/^Sam, .* Open to connecting\? Alex$/);
+    const step2 = draftFollowUp(c, who, signals);
+    expect(step2).toContain("first went up in February and is open again.");
+    expect(step2).toMatch(/on a contingent fee\. Would 15 minutes this week be useful\? Alex$/);
+    expect(lintMessage(step2, null)).toEqual([]);
   });
   it("the linter catches banned openers, promises and length", () => {
     expect(lintMessage("Hi Sam, I hope this finds you well. Alex")).not.toEqual([]);

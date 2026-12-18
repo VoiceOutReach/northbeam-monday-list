@@ -2,7 +2,7 @@ import { RULES, type ListName } from "./config";
 import { daysBetween, parseDate, shortDate } from "./dates";
 import { places, allowedPlaces } from "./geo";
 import { pickContact } from "./contacts";
-import { draftMessage } from "./copy";
+import { draftFollowUp, draftMessage } from "./copy";
 import { protectedUntil } from "./protected";
 import { detectSignals, effectivePlaceable, leadSignal } from "./signals";
 import type { Assessment, Company, CuratedContact, Posting, ProtectedClient, Signal } from "./types";
@@ -74,7 +74,7 @@ export function assessCompany(
   const until = protectedUntil(company.name, ctx.protectedClients, ctx.runDate);
   const lead = leadSignal(signals);
 
-  const base: Assessment = { company, list, icpFit: fit.fit, icpNotes: fit.notes, protectedUntil: until, signals, lead, score: 0, scoreReason: "", checkFirst: [...fit.checks], contact: null, message: null };
+  const base: Assessment = { company, list, icpFit: fit.fit, icpNotes: fit.notes, protectedUntil: until, signals, lead, score: 0, scoreReason: "", checkFirst: [...fit.checks], contact: null, message: null, followUp: null };
   if (until || !fit.fit || list === "no_signal") return base;
 
   const { contact, checkFirst } = pickContact(company, lead, ctx.contacts);
@@ -87,6 +87,7 @@ export function assessCompany(
   base.score = sc.score;
   base.scoreReason = sc.reason;
   base.message = draftMessage(company, contact, signals);
+  base.followUp = draftFollowUp(company, contact, signals);
   return base;
 }
 
