@@ -13,7 +13,7 @@ cp .env.example .env.local   # fill in Supabase, OpenAI and a CRON_SECRET
 # apply supabase/migrations/*.sql to a Supabase project, in order
 npm run dev                  # review page on http://localhost:3000
 curl -H "Authorization: Bearer $CRON_SECRET" localhost:3000/api/run   # one weekly run
-npm test                     # 38 tests on the rules
+npm test                     # 39 tests on the rules
 npm run eval                 # precision, recall and cost on the hand labels
 ```
 
@@ -63,7 +63,7 @@ Every row carries an `agency_id`, and Postgres row level security only returns r
 
 ## What was cut
 
-- **A full top 20.** The brief asks for 20. This week 19 companies both fit Alex's rules and show a signal, so the list has 19 and is not padded.
+- **A full top 20.** The brief asks for 20. This week 30 companies show a signal (18 open role, 12 other signal), but 11 of those break Alex's rules on size, stage or industry. That leaves 19 cards (11 open role, 8 other signal), and the list is not padded.
 - **Nine contact names.** Ten cards name a person with a source. Nine give a job title, a check first note and a "Find this person" button that opens a ready made web search. The app does not look names up by itself; a weekly search step with human confirmation is the next thing to build.
 - **Login and per agency sign in.** The brief says no login. The data model is ready for it.
 - **Generated copy, email sending, reply tracking.** Out of scope, and no outreach was allowed.

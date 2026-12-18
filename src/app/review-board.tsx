@@ -38,7 +38,7 @@ type Data = {
 
 const LIST: Record<string, string> = { open_role: "Open role", other_signal: "Other signal", no_signal: "No signal" };
 const LIST_HINT: Record<string, string> = {
-  open_role: "A role Alex could place, posted in the last 30 days",
+  open_role: "A senior ML or data role posted in the last 30 days",
   other_signal: "A repost or a burst of hiring, no placeable role yet",
   no_signal: "Nothing new this week",
 };
@@ -206,6 +206,13 @@ export default function ReviewBoard() {
   const pct = total ? Math.round((reviewed / total) * 100) : 0;
   const countFor = (k: "all" | Status) => (k === "all" ? total : data.items.filter((i) => i.status === k).length);
   const visible = data.items.filter((i) => filter === "all" || i.status === filter);
+  // A list count covers every company with that signal. Only those that also pass Alex's rules get a card.
+  const splitFor = (k: string) => {
+    const inList = data.companies.filter((c) => c.list === k);
+    const cards = data.items.filter((i) => i.list === k).length;
+    const out = inList.length - cards;
+    return out > 0 ? `${cards} on your list below · ${out} held out, outside your rules` : `${cards} on your list below`;
+  };
   const q = query.trim().toLowerCase();
   const rows = data.companies.filter((c) => (listFilter === "all" || c.list === listFilter) && (!q || c.name.toLowerCase().includes(q) || (c.city ?? "").toLowerCase().includes(q)));
 
@@ -236,6 +243,7 @@ export default function ReviewBoard() {
             </span>
             <span className="lbl">{LIST[k]}</span>
             <span className="hint">{LIST_HINT[k]}</span>
+            {k !== "no_signal" && <span className="split">{splitFor(k)}</span>}
           </div>
         ))}
         <div className="stat progress">
