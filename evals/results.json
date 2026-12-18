@@ -2,23 +2,91 @@
   "ranAt": "2026-12-18",
   "model": "gpt-5.4-nano",
   "labels": 60,
-  "positives": 20,
-  "keyword": { "tp": 7, "fp": 0, "fn": 13, "tn": 40, "precision": 1, "recall": 0.35, "f1": 0.519 },
-  "classifier": { "tp": 19, "fp": 8, "fn": 1, "tn": 32, "precision": 0.704, "recall": 0.95, "f1": 0.809 },
-  "pipeline": { "tp": 19, "fp": 8, "fn": 1, "tn": 32, "precision": 0.704, "recall": 0.95, "f1": 0.809 },
-  "costPer100Usd": 0.01337,
-  "tokensPer100": { "input": 17170, "output": 7948 },
+  "positives": 21,
+  "keyword": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 14,
+    "tn": 39,
+    "precision": 1,
+    "recall": 0.333,
+    "f1": 0.5
+  },
+  "classifier": {
+    "tp": 19,
+    "fp": 7,
+    "fn": 2,
+    "tn": 32,
+    "precision": 0.731,
+    "recall": 0.905,
+    "f1": 0.809
+  },
+  "pipeline": {
+    "tp": 19,
+    "fp": 7,
+    "fn": 2,
+    "tn": 32,
+    "precision": 0.731,
+    "recall": 0.905,
+    "f1": 0.809
+  },
+  "costPer100Usd": 0.01277,
+  "tokensPer100": {
+    "input": 17170,
+    "output": 7470
+  },
   "falsePositives": [
-    { "company": "Faculty", "title": "Machine Learning Engineer", "why": "No senior level in the title" },
-    { "company": "Faculty", "title": "Senior Data Scientist", "why": "Data scientist, not an ML or data engineer" },
-    { "company": "Zocdoc", "title": "Staff Platform Engineer, AI Enablement", "why": "Platform engineer enabling AI tools" },
-    { "company": "Modal", "title": "Member of Technical Staff - ML Performance", "why": "Title gives no level" },
-    { "company": "Modal", "title": "Member of Technical Staff - Inference Runtime", "why": "Title gives no level" },
-    { "company": "Liquid AI", "title": "Member of Technical Staff - Research Engineer, Omni", "why": "Title gives no level" },
-    { "company": "Signal AI", "title": "Senior AI Native Engineer", "why": "Software engineer who works with AI tools" },
-    { "company": "Ocrolus", "title": "Lead Credit & Risk Data Science / Analytics", "why": "Analytics lead, not engineering" }
+    {
+      "company": "Faculty",
+      "title": "Machine Learning Engineer",
+      "why": "No senior level in the title"
+    },
+    {
+      "company": "Relation Therapeutics",
+      "title": "Machine Learning Research Engineer",
+      "why": "No senior level in the title"
+    },
+    {
+      "company": "Modal",
+      "title": "Member of Technical Staff - Inference Runtime",
+      "why": "Title gives no level"
+    },
+    {
+      "company": "Liquid AI",
+      "title": "Member of Technical Staff - Research Engineer, Omni",
+      "why": "Title gives no level"
+    },
+    {
+      "company": "Grow Therapy",
+      "title": "Senior Business Data Analyst, Business Analytics",
+      "why": "Analyst, not engineering"
+    },
+    {
+      "company": "Neko Health",
+      "title": "Data Science Lead (CV + ML)",
+      "why": "Data science lead, likely a manager"
+    },
+    {
+      "company": "Signal AI",
+      "title": "Senior AI Native Engineer",
+      "why": "Software engineer who works with AI tools"
+    }
   ],
   "falseNegatives": [
-    { "company": "Extend", "title": "Senior AI Software Engineer, AI Enablement", "why": "Model read it as agent and connector work, not model engineering" }
-  ]
+    {
+      "company": "Extend",
+      "title": "Senior AI Software Engineer, AI Enablement",
+      "why": "Read as agent tooling, not model engineering"
+    },
+    {
+      "company": "Quantexa",
+      "title": "Lead Data Engineer - Manchester",
+      "why": "Read 'Lead' as a manager"
+    }
+  ],
+  "earlierRun": {
+    "note": "Same prompt and model on the first version of the labels (20 positives), earlier the same day",
+    "precision": 0.704,
+    "recall": 0.95
+  }
 }

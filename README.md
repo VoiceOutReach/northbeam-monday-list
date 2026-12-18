@@ -44,8 +44,8 @@ On 60 hand labelled ads ([evals/](evals/README.md)):
 
 | | Precision | Recall |
 |---|---|---|
-| Keyword baseline | 100% | 35% |
-| Classifier (gpt-5.4-nano) | 70% | 95% |
+| Keyword baseline | 100% | 33% |
+| Classifier (gpt-5.4-nano) | 73% | 90% |
 
 Cost: $0.013 per 100 ads. The classifier finds nearly every placeable role but is too generous on titles with no stated level ("Member of Technical Staff") and on data scientist roles. Those land on the review page, where Alex sends them back.
 
@@ -72,7 +72,7 @@ Every row carries an `agency_id`, and Postgres row level security only returns r
 ## Known weak spots
 
 - The last eight cards are "other signal" companies that posted several general engineering roles. That is a weak reason to write to them.
-- The classifier is right on 7 of 10 yeses. Data scientist roles and titles with no stated level are the main misses.
+- The classifier is right on about 3 of 4 yeses, and its answers vary a little between runs. Data scientist roles and titles with no stated level are the main misses.
 - Repost history only goes back as far as each board publishes.
 
 ## What breaks first at 30 agencies
