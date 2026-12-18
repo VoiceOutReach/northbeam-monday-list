@@ -49,7 +49,7 @@ export interface Signal {
   posting?: Posting;
   fn?: Fn;
   count?: number;
-  /** Volume signals: date of the earliest role in the window. */
+  /** Volume: date of the earliest role in the window. Repost: the date the role first went up. */
   since?: string;
 }
 

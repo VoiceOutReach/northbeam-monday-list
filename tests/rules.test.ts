@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { listMonday, pilotWeek } from "@/lib/dates";
+import { dayMonth, listMonday, pilotWeek } from "@/lib/dates";
 import { places, roleInScope } from "@/lib/geo";
 import { protectedUntil } from "@/lib/protected";
 import { keywordBaseline, mightBeMlOrData, normalizeTitle } from "@/lib/classify";
@@ -18,6 +18,11 @@ describe("pilot weeks (term starts Thu 3 Dec 2026)", () => {
     expect(listMonday(d("2026-12-17"))).toBe("2026-12-21");
     expect(listMonday(d("2026-12-21"))).toBe("2026-12-21");
     expect(listMonday(d("2026-12-20"))).toBe("2026-12-21");
+  });
+  it("an old date from last year carries its year, so it can't read as a date to come", () => {
+    expect(dayMonth(d("2025-12-19"), d("2026-12-18"))).toBe("19 December 2025");
+    expect(dayMonth(d("2026-02-20"), d("2026-12-18"))).toBe("20 February");
+    expect(dayMonth(d("2026-12-20"), d("2027-01-05"))).toBe("20 December");
   });
 });
 
@@ -41,6 +46,13 @@ describe("geography: UK first, New York and Boston only from week 3", () => {
   it("a fully remote role follows the company's city", () => {
     expect(roleInScope("Remote", "London", 1)).toBe(true);
     expect(roleInScope("Remote", "Austin", 3)).toBe(false);
+  });
+  it("a remote role tied to a place outside scope stays out, whatever the company's city", () => {
+    expect(roleInScope("San Francisco (Remote)", "Boston", 3)).toBe(false);
+    expect(roleInScope("Tokyo, Japan (Remote)", "London", 3)).toBe(false);
+    expect(roleInScope("Texas (Remote)", "New York", 3)).toBe(false);
+    expect(roleInScope("New York City (Remote)", "New York", 3)).toBe(true);
+    expect(roleInScope("Remote (UK)", "London", 1)).toBe(true);
   });
   it("reads several places in one location string", () => {
     expect(places("London or New York")).toEqual(expect.arrayContaining(["london", "new_york"]));

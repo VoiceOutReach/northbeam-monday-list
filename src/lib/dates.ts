@@ -43,9 +43,13 @@ export function listMonday(runDate: Date): string {
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** "7 December" (British, no year). */
-export function dayMonth(d: Date): string {
-  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+/**
+ * "7 December" (British). With a reference date, a date from an earlier year more than 60 days back
+ * gets its year ("19 December 2025"), so it can't be read as a date still to come.
+ */
+export function dayMonth(d: Date, ref?: Date): string {
+  const base = `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+  return ref && d.getUTCFullYear() !== ref.getUTCFullYear() && daysBetween(d, ref) > 60 ? `${base} ${d.getUTCFullYear()}` : base;
 }
 
 /** "July" or "July 2025" when the year differs from the reference year. */

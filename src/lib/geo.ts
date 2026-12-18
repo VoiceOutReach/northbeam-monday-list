@@ -12,6 +12,13 @@ const PATTERNS: Array<[Place, RegExp]> = [
 const UK = /\b(uk|u\.k\.|united kingdom|england|scotland|wales|great britain|gb)\b/i;
 const US = /\b(usa|u\.s\.|united states|us)\b/i;
 const REMOTE = /\bremote\b|\banywhere\b|\bdistributed\b/i;
+/** Words that describe how a role is worked without naming a place. */
+const NOT_A_PLACE = /\b(fully|remote(ly)?|hybrid|on-?site|in-?office|office|anywhere|distributed|global(ly)?|worldwide|work from home|wfh|first|friendly|flexible|preferred|optional|or|and|based)\b/gi;
+
+/** True when a location names somewhere besides "remote", as in "Tokyo, Japan (Remote)" or "Texas (Remote)". */
+function namesAPlace(loc: string): boolean {
+  return loc.toLowerCase().replace(NOT_A_PLACE, " ").replace(/[^\p{L}]+/gu, " ").trim().length > 0;
+}
 
 /** Every place a posting's location string mentions. */
 export function places(location: string | null | undefined): Place[] {
@@ -27,7 +34,9 @@ export function places(location: string | null | undefined): Place[] {
     else if (!found.has("london") && !found.has("manchester")) found.add("uk_other");
   }
   if (US.test(loc) && !found.has("new_york") && !found.has("boston")) found.add("us_other");
-  if (remote && found.size === 0) found.add("remote");
+  // Only a role that names no place at all is "remote". Boards add "(Remote)" to any city:
+  // "San Francisco (Remote)" is a San Francisco role, so it must not follow the company into scope.
+  if (remote && found.size === 0) found.add(namesAPlace(loc) ? "other" : "remote");
   if (found.size === 0) found.add("other");
   return [...found];
 }

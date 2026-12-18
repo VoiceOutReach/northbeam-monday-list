@@ -1,5 +1,5 @@
 import { RULES } from "./config";
-import { dayMonth, daysBetween, parseDate } from "./dates";
+import { dayMonth, daysBetween, isoDate, parseDate } from "./dates";
 import { roleInScope } from "./geo";
 import type { Fn } from "./classify";
 import type { Company, Posting, Signal } from "./types";
@@ -14,6 +14,22 @@ export function effectivePlaceable(postings: Posting[]): Posting[] {
   const open = postings.filter((p) => p.status === "open");
   const hasOpenMl = open.some((p) => p.function === "ml");
   return open.filter((p) => p.placeable && (p.function === "ml" || (p.function === "data" && hasOpenMl)));
+}
+
+/**
+ * The signal a card and its message lead with, so the two always agree: a repost first, then the newest
+ * ML role, then the newest data role, then volume (ML before data before engineering).
+ */
+export function leadSignal(signals: Signal[]): Signal | null {
+  const repost = signals.find((s) => s.type === "repost");
+  if (repost) return repost;
+  const fnRank = (fn?: Fn) => (fn === "ml" ? 0 : fn === "data" ? 1 : 2);
+  const open = signals
+    .filter((s) => s.type === "open_role")
+    .sort((a, b) => fnRank(a.fn) - fnRank(b.fn) || b.signalDate.localeCompare(a.signalDate));
+  if (open[0]) return open[0];
+  const volume = signals.filter((s) => s.type === "volume").sort((a, b) => fnRank(a.fn) - fnRank(b.fn) || (b.count ?? 0) - (a.count ?? 0));
+  return volume[0] ?? null;
 }
 
 function fresh(date: string | null, runDate: Date): boolean {
@@ -35,21 +51,30 @@ export function detectSignals(company: Company, postings: Posting[], runDate: Da
     out.push({ type: "open_role", detail: `${p.title}${p.location ? `, ${p.location}` : ""}`, signalDate: p.postedAt!, sourceUrl: p.url, posting: p, fn: p.function ?? undefined });
   }
 
-  // 2. Repost: the same ML or data role posted again 21 or more days apart, with the new post in the last 30 days.
-  const mlData = postings.filter((p) => p.function === "ml" || p.function === "data");
+  // 2. Repost: a role Alex could place (same test as an open role, so never a Head of role, which is
+  // retained work outside the pilot), posted again 21 or more days after it first went up, with the new
+  // post in the last 30 days. Earlier copies are matched by title, open or closed.
   const seen = new Set<string>();
-  for (const p of mlData.filter((x) => x.status === "open")) {
-    if (seen.has(p.titleNorm)) continue;
+  for (const p of effectivePlaceable(postings)) {
+    if (seen.has(p.titleNorm) || !roleInScope(p.location, company.hqCity, week)) continue;
     const newest = parseDate(p.reopenedAt ?? p.postedAt);
     if (!newest || !fresh(p.reopenedAt ?? p.postedAt, runDate)) continue;
-    const earlier = mlData
+    const earlier = postings
       .filter((q) => q.titleNorm === p.titleNorm)
       .map((q) => parseDate(q.firstPostedAt ?? q.postedAt ?? q.firstSeen))
       .filter((d): d is Date => !!d)
       .sort((a, b) => a.getTime() - b.getTime())[0];
     if (earlier && daysBetween(earlier, newest) >= RULES.repostGapDays) {
       seen.add(p.titleNorm);
-      out.push({ type: "repost", detail: `${p.title} reposted ${dayMonth(newest)}, first posted ${dayMonth(earlier)}`, signalDate: newest.toISOString().slice(0, 10), sourceUrl: p.url, posting: p, fn: p.function ?? undefined });
+      out.push({
+        type: "repost",
+        detail: `${p.title} reposted ${dayMonth(newest, runDate)}, first posted ${dayMonth(earlier, runDate)}`,
+        signalDate: isoDate(newest),
+        sourceUrl: p.url,
+        posting: p,
+        fn: p.function ?? undefined,
+        since: isoDate(earlier),
+      });
     }
   }
 
@@ -61,7 +86,7 @@ export function detectSignals(company: Company, postings: Posting[], runDate: Da
       const lead = recent.find((p) => p.placeable) ?? recent[0];
       out.push({
         type: "volume",
-        detail: `${recent.length} ${FN_LABEL[fn]} roles posted since ${dayMonth(dates[0])}`,
+        detail: `${recent.length} ${FN_LABEL[fn]} roles posted since ${dayMonth(dates[0], runDate)}`,
         signalDate: dates[dates.length - 1].toISOString().slice(0, 10),
         sourceUrl: lead.url,
         posting: lead,

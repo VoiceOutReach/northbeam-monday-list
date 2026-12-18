@@ -60,6 +60,13 @@ describe("signals", () => {
     expect(detectSignals(company(), [old, again], RUN, WEEK).map((x) => x.type)).toContain("repost");
   });
 
+  it("a reposted Head of role is not a signal: Head of roles are retained work, outside the pilot", () => {
+    const head = { title: "Head of Machine Learning", titleNorm: "head of machine learning", level: "manager_or_above" as const, placeable: false };
+    const old = posting({ ...head, status: "closed", postedAt: "2026-10-28", firstPostedAt: "2026-10-28" });
+    const again = posting({ ...head, postedAt: "2026-12-01", firstPostedAt: "2026-12-01" });
+    expect(detectSignals(company(), [old, again], RUN, WEEK)).toEqual([]);
+  });
+
   it("10 days apart is not a repost", () => {
     const a = posting({ status: "closed", postedAt: "2026-11-27", firstPostedAt: "2026-11-27" });
     const b = posting({ postedAt: "2026-12-07", firstPostedAt: "2026-12-07" });
@@ -142,6 +149,26 @@ describe("first messages follow the Part A copy rules", () => {
     expect(m.startsWith("Armenak, Reflexivity posted a Applied ML Engineer, Knowledge Graph role")).toBe(false);
     expect(m).toMatch(/^Armenak, Reflexivity posted an? /);
     expect(m.endsWith("Alex")).toBe(true);
+    expect(lintMessage(m)).toEqual([]);
+  });
+  it("a repost message gives the month the role first went up, not the month of the new post", () => {
+    const old = posting({ status: "closed", postedAt: "2026-02-20", firstPostedAt: "2026-02-20" });
+    const again = posting({ postedAt: "2026-12-07", firstPostedAt: "2026-12-07" });
+    const m = draftMessage(c, null, detectSignals(c, [old, again], RUN, WEEK));
+    expect(m).toContain("back up on 7 December, after first posting it in February.");
+  });
+  it("counts ML and data roles separately and leads with the ML role", () => {
+    const ml = posting({ title: "Senior ML Engineer", titleNorm: "senior ml engineer", postedAt: "2026-12-05", firstPostedAt: "2026-12-05" });
+    const de = posting({ title: "Senior Data Engineer", titleNorm: "senior data engineer", function: "data", postedAt: "2026-12-15", firstPostedAt: "2026-12-15" });
+    const m = draftMessage(c, null, detectSignals(c, [ml, de], RUN, WEEK));
+    expect(m).toContain("Reflexivity has 1 ML and 1 data role open in London, and the Senior ML Engineer role went up on 5 December.");
+  });
+  it("never puts a remote role in a city it isn't in", () => {
+    const ny = company({ name: "Grow", hqCity: "New York", industry: "healthtech" });
+    const remote = posting({ title: "Machine Learning Engineer", titleNorm: "machine learning engineer", location: "Remote" });
+    const m = draftMessage(ny, null, detectSignals(ny, [remote], RUN, WEEK));
+    expect(m).toContain("Grow posted a remote Machine Learning Engineer role on 7 December.");
+    expect(m).toContain("healthtech teams in New York.");
     expect(lintMessage(m)).toEqual([]);
   });
   it("the linter catches banned openers, promises and length", () => {

@@ -4,7 +4,7 @@ import { places, allowedPlaces } from "./geo";
 import { pickContact } from "./contacts";
 import { draftMessage } from "./copy";
 import { protectedUntil } from "./protected";
-import { detectSignals, effectivePlaceable } from "./signals";
+import { detectSignals, effectivePlaceable, leadSignal } from "./signals";
 import type { Assessment, Company, CuratedContact, Posting, ProtectedClient, Signal } from "./types";
 
 const INDUSTRY_LABEL: Record<string, string> = { fintech: "fintech", healthtech: "healthtech", b2b_saas: "B2B SaaS", other: "other" };
@@ -72,11 +72,7 @@ export function assessCompany(
   const list = listFor(signals);
   const fit = icp(company, ctx.week);
   const until = protectedUntil(company.name, ctx.protectedClients, ctx.runDate);
-  const lead =
-    signals.find((s) => s.type === "repost") ??
-    signals.filter((s) => s.type === "open_role").sort((a, b) => b.signalDate.localeCompare(a.signalDate))[0] ??
-    signals.find((s) => s.type === "volume") ??
-    null;
+  const lead = leadSignal(signals);
 
   const base: Assessment = { company, list, icpFit: fit.fit, icpNotes: fit.notes, protectedUntil: until, signals, lead, score: 0, scoreReason: "", checkFirst: [...fit.checks], contact: null, message: null };
   if (until || !fit.fit || list === "no_signal") return base;

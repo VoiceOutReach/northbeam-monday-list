@@ -1,7 +1,7 @@
 import { RULES } from "./config";
 import { dayMonth, monthName, parseDate } from "./dates";
-import { placeLabel } from "./geo";
-import { FN_LABEL } from "./signals";
+import { placeLabel, places } from "./geo";
+import { FN_LABEL, leadSignal } from "./signals";
 import type { Company, Contact, Signal } from "./types";
 
 const SEGMENT: Record<string, string> = { fintech: "fintech", healthtech: "healthtech", b2b_saas: "B2B software" };
@@ -23,30 +23,57 @@ export function article(phrase: string): "a" | "an" {
  * Rules (Part A): open on one specific fact, no compliments, no banned openers, no lists, campaigns or
  * sequences, no promises, sentence case, British English, short sentences, sign off "Alex".
  */
+type Where = { city: string } | { remote: "uk" | "anywhere" } | null;
+
+/** Where one role is, from the board's own location only (never the company's city), so a message can't move a role. */
+function whereIs(location: string | null | undefined): Where {
+  const ps = places(location);
+  if (ps.includes("london")) return { city: "London" };
+  if (ps.includes("manchester")) return { city: "Manchester" };
+  if (ps.includes("new_york")) return { city: "New York" };
+  if (ps.includes("boston")) return { city: "Boston" };
+  if (ps.includes("uk_remote")) return { remote: "uk" };
+  if (ps.includes("remote")) return { remote: "anywhere" };
+  return null;
+}
+
+/** "2 ML roles", "2 data roles" or "2 ML and 1 data role": a data role is never called an ML role. */
+function roleCount(signals: Signal[]): string {
+  const ml = signals.filter((s) => s.fn === "ml").length;
+  const data = signals.length - ml;
+  if (data === 0) return `${ml} ML roles`;
+  if (ml === 0) return `${data} data roles`;
+  return `${ml} ML and ${data} data ${data === 1 ? "role" : "roles"}`;
+}
+
 export function draftMessage(company: Company, contact: Contact | null, signals: Signal[]): string {
   const first = contact?.name ? contact.name.split(/\s+/)[0] : null;
-  const openRoles = signals.filter((s) => s.type === "open_role").sort((a, b) => b.signalDate.localeCompare(a.signalDate));
-  const repost = signals.find((s) => s.type === "repost");
-  const volume = signals.filter((s) => s.type === "volume").sort((a, b) => (b.count ?? 0) - (a.count ?? 0))[0];
-  const lead = repost ?? openRoles[0] ?? volume;
-  const place = placeLabel(lead?.posting?.location, company.hqCity);
+  const lead = leadSignal(signals);
+  const openRoles = signals.filter((s) => s.type === "open_role");
   const segment = SEGMENT[company.industry] ?? "tech";
+  const market = placeLabel(null, company.hqCity);
+  const on = (iso: string) => `on ${dayMonth(parseDate(iso)!)}`;
 
-  let fact = `${company.name} is hiring in ${place}.`;
-  if (repost?.posting) {
-    const d = parseDate(repost.signalDate)!;
-    const firstDate = parseDate(repost.posting.firstPostedAt ?? repost.posting.firstSeen);
-    fact = `${company.name} put the ${roleName(repost.posting.title)} role back up on ${dayMonth(d)}${firstDate ? `, after first posting it in ${monthName(firstDate, d)}` : ""}.`;
-  } else if (openRoles.length > 1) {
-    fact = `${company.name} has ${openRoles.length} ML roles open in ${place}, and the ${roleName(openRoles[0].posting!.title)} role went up on ${dayMonth(parseDate(openRoles[0].signalDate)!)}.`;
-  } else if (openRoles.length === 1) {
-    const role = roleName(openRoles[0].posting!.title);
-    fact = `${company.name} posted ${article(role)} ${role} role in ${place} on ${dayMonth(parseDate(openRoles[0].signalDate)!)}.`;
-  } else if (volume?.count && volume.since && volume.fn) {
-    fact = `${company.name} has posted ${volume.count} ${FN_LABEL[volume.fn]} roles since ${dayMonth(parseDate(volume.since)!)}.`;
+  let fact = `${company.name} is hiring in ${market}.`;
+  if (lead?.type === "repost" && lead.posting) {
+    const back = parseDate(lead.signalDate)!;
+    const firstUp = parseDate(lead.since ?? lead.posting.firstPostedAt ?? lead.posting.firstSeen);
+    fact = `${company.name} put the ${roleName(lead.posting.title)} role back up ${on(lead.signalDate)}${firstUp ? `, after first posting it in ${monthName(firstUp, back)}` : ""}.`;
+  } else if (lead?.type === "open_role" && lead.posting && openRoles.length > 1) {
+    const cities = new Set(openRoles.map((s) => { const w = whereIs(s.posting?.location); return w && "city" in w ? w.city : "elsewhere"; }));
+    const where = cities.size === 1 && !cities.has("elsewhere") ? ` in ${[...cities][0]}` : "";
+    fact = `${company.name} has ${roleCount(openRoles)} open${where}, and the ${roleName(lead.posting.title)} role went up ${on(lead.signalDate)}.`;
+  } else if (lead?.type === "open_role" && lead.posting) {
+    const role = roleName(lead.posting.title);
+    const w = whereIs(lead.posting.location);
+    if (w && "city" in w) fact = `${company.name} posted ${article(role)} ${role} role in ${w.city} ${on(lead.signalDate)}.`;
+    else if (w) fact = `${company.name} posted a remote ${role} role${w.remote === "uk" ? " in the UK" : ""} ${on(lead.signalDate)}.`;
+    else fact = `${company.name} posted ${article(role)} ${role} role ${on(lead.signalDate)}.`;
+  } else if (lead?.type === "volume" && lead.count && lead.since && lead.fn) {
+    fact = `${company.name} has posted ${lead.count} ${FN_LABEL[lead.fn]} roles since ${dayMonth(parseDate(lead.since)!)}.`;
   }
 
-  const pitch = `I place senior ML engineers with ${segment} teams in ${place}.`;
+  const pitch = `I place senior ML engineers with ${segment} teams in ${market}.`;
   const close = "Worth a short chat? Alex";
   let msg = `${first ? `${first}, ` : ""}${fact} ${pitch} ${close}`;
   if (msg.length > RULES.linkedinNoteMaxChars) msg = `${first ? `${first}, ` : ""}${fact} ${close}`;
