@@ -1,1 +1,69 @@
-[]
+[
+  {
+    "company": "PhysicsX",
+    "name": "Dael Williamson",
+    "title": "Chief Technology and Platform Officer",
+    "source": "https://www.uktech.news/uk-tech-jobs/company/physicsx",
+    "note": "Joined October 2026 to lead technology and platform. No Head of Data or VP Engineering is named in public, so this is the closest owner of ML hiring."
+  },
+  {
+    "company": "Rillet",
+    "name": "Stelios Modes",
+    "title": "Co-founder and CTO",
+    "source": "https://crunchbase.com/organization/rillet"
+  },
+  {
+    "company": "Reflexivity",
+    "name": "Armenak Mayalian",
+    "title": "Co-founder and CTO",
+    "source": "https://fintechfutures.com/venture-capital-funding/reflexivity-52m-series-c-funding-round-lseg"
+  },
+  {
+    "company": "hyperexponential",
+    "name": "Alex Bennett",
+    "title": "VP of Engineering",
+    "source": "https://www.hyperexponential.com/careers/hubs/ai-hub",
+    "note": "VP Engineering, the decision maker for ML hires at this size."
+  },
+  {
+    "company": "Tem",
+    "name": "Berian James",
+    "title": "General Manager, Rosso",
+    "source": "https://itbrief.co.uk/story/tem-appoints-berian-james-to-open-rosso-to-customers",
+    "note": "Runs Rosso, the pricing and transactions product this ML role builds."
+  },
+  {
+    "company": "Relation Therapeutics",
+    "name": "Lindsay Edwards",
+    "title": "CTO and President of Platform",
+    "source": "https://relationrx.com/careers/director-senior-machine-learning",
+    "note": "Relation's own careers page says the CTO is currently also Head of Machine Learning."
+  },
+  {
+    "company": "Nourish",
+    "name": "Stephanie Liu",
+    "title": "Co-founder and CTO",
+    "source": "https://ycombinator.com/companies/nourish",
+    "note": "No Head of Data or VP Engineering is named in public; the CTO runs engineering."
+  },
+  {
+    "company": "Encord",
+    "name": "Rad Ploshtakov",
+    "title": "Head of Engineering",
+    "source": "https://encord.com/careers/",
+    "note": "Leads engineering; first employee."
+  },
+  {
+    "company": "Liquid AI",
+    "name": "Mathias Lechner",
+    "title": "Co-founder and CTO",
+    "source": "https://www.liquid.ai/team/mathias-lechner"
+  },
+  {
+    "company": "Tennr",
+    "name": "Tyler Johnson",
+    "title": "Co-founder and CTO",
+    "source": "https://www.ycombinator.com/companies/tennr",
+    "note": "No Head of Data or VP Engineering is named in public; the CTO runs engineering."
+  }
+]
