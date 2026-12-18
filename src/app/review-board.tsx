@@ -467,7 +467,7 @@ function RunPanel({ lastRun, onDone }: { lastRun: Data["lastRun"]; onDone: () =>
             <strong>{(st.cacheHits ?? 0).toLocaleString("en-GB")}</strong> already read, not paid for again
           </span>
           <span>
-            <strong>{st.modelCalls ?? 0}</strong> model calls
+            <strong>{st.modelCalls ?? 0}</strong> model {st.modelCalls === 1 ? "call" : "calls"}
           </span>
           <span>
             <strong>${(st.costUsd ?? 0).toFixed(4)}</strong> spent
