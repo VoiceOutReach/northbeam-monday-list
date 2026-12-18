@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Monday List: Northbeam Talent
 
-## Getting Started
+A weekly list of companies worth a call from a recruiter who places senior ML engineers. It reads public job boards, finds the hiring signals, picks who to contact, drafts a first message, and puts it all on one page for the owner to approve.
 
-First, run the development server:
+- **Review page:** https://northbeam-monday-list.vercel.app (no login)
+- **Client message:** [docs/CLIENT_MESSAGE.md](docs/CLIENT_MESSAGE.md) · **Proposal:** [docs/PROPOSAL.md](docs/PROPOSAL.md) · **Evals:** [evals/](evals/)
+
+## How to run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in Supabase, OpenAI and a CRON_SECRET
+# apply supabase/migrations/*.sql to a Supabase project, in order
+npm run dev                  # review page on http://localhost:3000
+curl -H "Authorization: Bearer $CRON_SECRET" localhost:3000/api/run   # one weekly run
+npm test                     # 38 tests on the rules
+npm run eval                 # precision, recall and cost on the hand labels
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+On Vercel a cron calls `/api/run` every Monday at 06:00 UTC.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What a run does
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Pull** 172 seed companies' public job boards (Greenhouse, Ashby, Lever, Workable APIs). No login, no LinkedIn, no paid data.
+2. **Classify** each new ad once: function, level, and whether Alex could place it. A free title filter drops obvious non-matches. The rest go to `gpt-5.4-nano` in batches of 8. Results are cached by a hash of the ad, so no ad is paid for twice.
+3. **Find signals** in code, not in the model: an open role posted in the last 30 days, a repost 21 or more days after the first post, or 4 or more roles in one function in 30 days.
+4. **Apply Alex's rules:** UK first, New York and Boston from week 3, 30 to 500 staff, Series A to C, three industries, Data Engineer only beside an ML role, no "Head of" roles, protected clients held out for 12 months after the last fee.
+5. **Rank, pick a contact, draft a message.** The score is one sentence on each card. Contacts are hiring managers only. Messages come from a template and a linter enforces the copy rules.
 
-## Learn More
+First live run: 3,919 ads, 81 seconds, $0.06. Second run: 9 seconds, $0, no duplicates.
 
-To learn more about Next.js, take a look at the following resources:
+## Decisions and reasons
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Rules in code, judgement in the model.** The model only reads a title, location and 300 characters. Dates, places, size and protected clients are plain code with tests, so a wrong answer can be traced to one line.
+- **Template messages, not generated ones.** Every message opens on one checked fact from the job board. A model would write nicer prose and sometimes invent the fact.
+- **Safe weekly runs.** Ads are merged by board id, closed only after a successful fetch, and a run can never change a reviewer's decision (a database trigger rejects it). Decisions are append only. If a draft changes after approval, the card says so and keeps the approved text.
+- **OpenAI's smallest model.** Classifying a title is an easy task, and it cost $0.06 for the whole first run. See the evals for accuracy.
+- **Check first notes** wherever a human should look: no public name, unknown size, or a contact who is the closest match and not the exact title.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How 30 agencies' data is kept apart
 
-## Deploy on Vercel
+Every row carries an `agency_id`, and Postgres row level security only returns rows whose `agency_id` matches the agency on the request. The app connects with the public key, so even a bug in the app cannot read another agency's rows. This was tested: a second agency in the same database sees none of Northbeam's companies, and a cross agency insert is rejected. Protected clients, decisions and model spend are all scoped the same way. In production each agency would sign in, and the `agency_id` would come from their session and not from a server setting.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## What was cut
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **A full top 20.** The brief asks for 20. This week 19 companies both fit Alex's rules and show a signal, so the list has 19 and is not padded.
+- **Nine contact names.** Ten cards name a person with a source. Nine give a job title and a check first note, which the brief allows.
+- **Login and per agency sign in.** The brief says no login. The data model is ready for it.
+- **Generated copy, email sending, reply tracking.** Out of scope, and no outreach was allowed.
+- **Funding and headcount lookups.** Size and stage are typed by hand in the seed file. Research for contacts found three of them wrong (two companies over 500 staff, one acquired), which are now fixed.
+
+## Known weak spots
+
+- The last eight cards are "other signal" companies that posted several general engineering roles. That is a weak reason to write to them.
+- Data scientist and research scientist roles are sometimes counted as ML engineer roles. The evals show how often.
+- Repost history only goes back as far as each board publishes.
+
+## What breaks first at 30 agencies
+
+1. **The run time.** One agency takes 81 seconds on a first run. Thirty in one request would pass Vercel's 300 second limit, so each agency needs its own queued run.
+2. **Job board rate limits.** Agencies overlap on companies. Postings should be pulled once per board and shared, with only the rules and lists per agency. Today they are stored per agency.
+3. **Seed upkeep.** Thirty hand typed company lists will go stale fast. Size and stage need a source.
+4. **The open review page.** Fine for one pilot, not for thirty clients.
+
+## Model spend
+
+Under $1 in total for Part B. Receipt on request.
