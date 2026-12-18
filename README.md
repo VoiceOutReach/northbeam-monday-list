@@ -3,6 +3,7 @@
 A weekly list of companies worth a call from a recruiter who places senior ML engineers. It reads public job boards, finds the hiring signals, picks who to contact, drafts a first message, and puts it all on one page for the owner to approve.
 
 - **Review page:** https://northbeam-monday-list.vercel.app (no login)
+- **Walkthrough video:** https://www.loom.com/share/72c2a81ee286488e94cc207877b429dc
 - **Client message:** [docs/CLIENT_MESSAGE.md](docs/CLIENT_MESSAGE.md) · **Proposal:** [docs/PROPOSAL.md](docs/PROPOSAL.md) · **Evals:** [evals/](evals/)
 
 ## What the brief asked for
