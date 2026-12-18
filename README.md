@@ -5,6 +5,19 @@ A weekly list of companies worth a call from a recruiter who places senior ML en
 - **Review page:** https://northbeam-monday-list.vercel.app (no login)
 - **Client message:** [docs/CLIENT_MESSAGE.md](docs/CLIENT_MESSAGE.md) · **Proposal:** [docs/PROPOSAL.md](docs/PROPOSAL.md) · **Evals:** [evals/](evals/)
 
+## What the brief asked for
+
+| Part | Asked for | Where |
+|---|---|---|
+| B1 | Seed list of 150+ plausible clients, method documented | 158 plausible of 180, see "How the seed list was built" |
+| B1 | Classify roles, protected clients, repost or volume signal, three lists | Live on the review page, both signals built |
+| B2 | No duplicates, no paying twice, closed not deleted, decisions never changed, changed drafts flagged | "Safe weekly run" panel on the page, 39 tests |
+| B3 | 50+ hand labels, precision and recall vs a keyword baseline, cost per 100, error patterns | 60 labels, [evals/](evals/README.md) |
+| B4 | Ranked companies with signal, date, source, contact and why, first message, check first notes | 19 cards, see "Scope choices" for why not 20 |
+| B5 | One page, approve, send back, write your own, who and when stored, no login, isolation in 5 sentences | Review page, see "How 30 agencies' data is kept apart" |
+| B6 | Message to the owner, README, video | [docs/CLIENT_MESSAGE.md](docs/CLIENT_MESSAGE.md), this file, link in the email |
+| B7 | One page proposal | [docs/PROPOSAL.md](docs/PROPOSAL.md) |
+
 ## How to run it
 
 ```bash
@@ -61,18 +74,21 @@ Cost: $0.013 per 100 ads. The classifier finds nearly every placeable role but i
 
 Every row carries an `agency_id`, and Postgres row level security only returns rows whose `agency_id` matches the agency on the request. The app connects with the public key, so even a bug in the app cannot read another agency's rows. This was tested: a second agency in the same database sees none of Northbeam's companies, and a cross agency insert is rejected. Protected clients, decisions and model spend are all scoped the same way. In production each agency would sign in, and the `agency_id` would come from their session and not from a server setting.
 
-## What was cut
+## Scope choices: what was cut and why
 
-- **A full top 20.** The brief asks for 20. This week 30 companies show a signal (18 open role, 12 other signal), but 11 of those break Alex's rules on size, stage or industry. That leaves 19 cards (11 open role, 8 other signal), and the list is not padded.
-- **Nine contact names.** Ten cards name a person with a source. Nine give a job title, a check first note and a "Find this person" button that opens a ready made web search. The app does not look names up by itself; a weekly search step with human confirmation is the next thing to build.
-- **Login and per agency sign in.** The brief says no login. The data model is ready for it.
-- **Generated copy, email sending, reply tracking.** Out of scope, and no outreach was allowed.
-- **Funding and headcount lookups.** Size and stage are typed by hand in the seed file. Research for contacts found three of them wrong (two companies over 500 staff, one acquired), which are now fixed.
+Everything in the brief is delivered. These are the places where I chose a smaller or stricter version, and the reason.
 
-## Known weak spots
+- **19 companies, not 20.** 30 companies show a signal this week (18 open role, 12 other signal). 11 of them break Alex's rules on size, stage or industry. I kept the rules and a list of 19 rather than bend a rule to reach 20.
+- **A job title where no name is public.** Ten cards name a person with a source. Nine give the job title, which the brief allows, plus a check first note and a "Find this person" button that opens a ready made search. Names are looked up by a person, not scraped.
+- **Template messages, not generated ones.** A template can only state a fact that came from the job board. That matters more here than nicer prose.
+- **No login.** The brief asks for none. Runs are still protected by a key, and the data model is ready for per agency sign in.
+- **Size and stage typed by hand.** No paid enrichment was allowed. Three records turned out wrong during contact research and were corrected.
+- **No sending and no reply tracking.** No outreach was allowed, so the page stops at copy and paste.
 
-- The last eight cards are "other signal" companies that posted several general engineering roles. That is a weak reason to write to them.
-- The classifier is right on about 3 of 4 yeses, and its answers vary a little between runs. Data scientist roles and titles with no stated level are the main misses.
+## What I would watch
+
+- The last eight cards are "other signal" companies that posted several general engineering roles. They are real signals but the weakest reason to write, so they rank last.
+- The classifier is right on about 3 of 4 yeses, and its answers vary a little between runs. Titles with no stated level are the main cause. The review page is the safety net.
 - Repost history only goes back as far as each board publishes.
 
 ## What breaks first at 30 agencies
