@@ -1,6 +1,6 @@
 # Message to the owner (B6)
 
-Hi Alex,
+Hi there.
 
 Monday's list is ready: https://northbeam-monday-list.vercel.app. It opens on your phone with no login.
 
