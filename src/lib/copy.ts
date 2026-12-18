@@ -23,6 +23,11 @@ export function article(phrase: string): "a" | "an" {
  * Rules (Part A): open on one specific fact, no compliments, no banned openers, no lists, campaigns or
  * sequences, no promises, sentence case, British English, short sentences, sign off "Alex".
  */
+/** "Tem's", "Relation Therapeutics'". */
+function poss(name: string): string {
+  return /s$/i.test(name) ? `${name}'` : `${name}'s`;
+}
+
 type Where = { city: string } | { remote: "uk" | "anywhere" } | null;
 
 /** Where one role is, from the board's own location only (never the company's city), so a message can't move a role. */
@@ -100,12 +105,12 @@ export function draftFollowUp(company: Company, contact: Contact | null, signals
   if (lead?.type === "repost" && lead.posting) {
     const firstUp = parseDate(lead.since ?? lead.posting.firstPostedAt ?? lead.posting.firstSeen);
     const role = roleName(lead.posting.title);
-    fact = firstUp ? `${company.name}'s ${role} role first went up in ${monthName(firstUp, parseDate(lead.signalDate)!)} and is open again.` : `${company.name}'s ${role} role is open again.`;
+    fact = firstUp ? `${poss(company.name)} ${role} role first went up in ${monthName(firstUp, parseDate(lead.signalDate)!)} and is open again.` : `${poss(company.name)} ${role} role is open again.`;
   } else if (lead?.type === "open_role" && lead.posting && openRoles.length > 1) {
     const earliest = openRoles.map((s) => s.signalDate).sort()[0];
     fact = `${company.name} has had ${roleCount(openRoles)} open since ${day(earliest)}.`;
   } else if (lead?.type === "open_role" && lead.posting) {
-    fact = `${company.name}'s ${roleName(lead.posting.title)} role has been open since ${day(lead.signalDate)}.`;
+    fact = `${poss(company.name)} ${roleName(lead.posting.title)} role has been open since ${day(lead.signalDate)}.`;
   } else if (lead?.type === "volume" && lead.count && lead.since && lead.fn) {
     fact = `${company.name} has posted ${lead.count} ${FN_LABEL[lead.fn]} roles since ${day(lead.since)}.`;
     if (lead.fn !== "ml") offer = `If a senior ML hire is next, that is all I work on in ${market}, on a contingent fee.`;
