@@ -29,6 +29,17 @@ On Vercel a cron calls `/api/run` every Monday at 06:00 UTC.
 
 First live run: 3,919 ads, 81 seconds, $0.06. Second run: 9 seconds, $0, no duplicates.
 
+## Measured, not claimed
+
+On 60 hand labelled ads ([evals/](evals/README.md)):
+
+| | Precision | Recall |
+|---|---|---|
+| Keyword baseline | 100% | 35% |
+| Classifier (gpt-5.4-nano) | 70% | 95% |
+
+Cost: $0.013 per 100 ads. The classifier finds nearly every placeable role but is too generous on titles with no stated level ("Member of Technical Staff") and on data scientist roles. Those land on the review page, where Alex sends them back.
+
 ## Decisions and reasons
 
 - **Rules in code, judgement in the model.** The model only reads a title, location and 300 characters. Dates, places, size and protected clients are plain code with tests, so a wrong answer can be traced to one line.
@@ -44,7 +55,7 @@ Every row carries an `agency_id`, and Postgres row level security only returns r
 ## What was cut
 
 - **A full top 20.** The brief asks for 20. This week 19 companies both fit Alex's rules and show a signal, so the list has 19 and is not padded.
-- **Nine contact names.** Ten cards name a person with a source. Nine give a job title and a check first note, which the brief allows.
+- **Nine contact names.** Ten cards name a person with a source. Nine give a job title, a check first note and a "Find this person" button that opens a ready made web search. The app does not look names up by itself; a weekly search step with human confirmation is the next thing to build.
 - **Login and per agency sign in.** The brief says no login. The data model is ready for it.
 - **Generated copy, email sending, reply tracking.** Out of scope, and no outreach was allowed.
 - **Funding and headcount lookups.** Size and stage are typed by hand in the seed file. Research for contacts found three of them wrong (two companies over 500 staff, one acquired), which are now fixed.
@@ -52,7 +63,7 @@ Every row carries an `agency_id`, and Postgres row level security only returns r
 ## Known weak spots
 
 - The last eight cards are "other signal" companies that posted several general engineering roles. That is a weak reason to write to them.
-- Data scientist and research scientist roles are sometimes counted as ML engineer roles. The evals show how often.
+- The classifier is right on 7 of 10 yeses. Data scientist roles and titles with no stated level are the main misses.
 - Repost history only goes back as far as each board publishes.
 
 ## What breaks first at 30 agencies
