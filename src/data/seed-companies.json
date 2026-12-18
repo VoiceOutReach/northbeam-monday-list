@@ -1916,7 +1916,7 @@
   {
     "name": "Wagestream",
     "ats": "none",
-    "token": "",
+    "token": "wagestream",
     "industry": "fintech",
     "stage": "C",
     "headcount": 250,
@@ -1927,7 +1927,7 @@
   {
     "name": "Yonder",
     "ats": "none",
-    "token": "",
+    "token": "yonder",
     "industry": "fintech",
     "stage": "A",
     "headcount": 80,
@@ -1938,7 +1938,7 @@
   {
     "name": "Tembo",
     "ats": "none",
-    "token": "",
+    "token": "tembo",
     "industry": "fintech",
     "stage": "B",
     "headcount": 100,
@@ -1949,7 +1949,7 @@
   {
     "name": "Patchwork Health",
     "ats": "none",
-    "token": "",
+    "token": "patchwork-health",
     "industry": "healthtech",
     "stage": "B",
     "headcount": 150,
@@ -1960,7 +1960,7 @@
   {
     "name": "Proximie",
     "ats": "none",
-    "token": "",
+    "token": "proximie",
     "industry": "healthtech",
     "stage": "C",
     "headcount": 150,
@@ -1971,7 +1971,7 @@
   {
     "name": "Peak AI",
     "ats": "none",
-    "token": "",
+    "token": "peak-ai",
     "industry": "b2b_saas",
     "stage": "C",
     "headcount": 250,
