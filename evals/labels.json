@@ -1,1 +1,542 @@
-[]
+[
+  {
+    "id": "ed66b0e5-8314-4999-bc92-6e971dead599",
+    "company": "Talkiatry",
+    "title": "Director of Clinical Development and Education, Psychiatrist",
+    "location": "Remote",
+    "snippet": "Talkiatry is a clinician-led, virtual psychiatry practice built to combine the stability of a hospital practice with the clinical autonomy of private practice. We are excited to expand our Psychiatry leadership team as we grow our footprint across the country! The Director of Clinical Development",
+    "placeable": false,
+    "note": "Clinical director, not engineering"
+  },
+  {
+    "id": "dcb9537e-ea07-4cdf-8113-0f19e734dbb4",
+    "company": "Faculty",
+    "title": "Machine Learning Engineer",
+    "location": "London (Remote)",
+    "snippet": "WHY FACULTY? For the last 12 years, we have deployed AI in mission critical settings where failure is not an option, and helped leading AI labs – including OpenAI, Anthropic and Google Deepmind – to make sure their large language models are safe. In 2026, Faculty became Accenture’s specialist AI",
+    "placeable": false,
+    "note": "ML engineer but no senior level in the title"
+  },
+  {
+    "id": "6003a32c-2953-4705-b15e-d1748abdb51d",
+    "company": "Orbital",
+    "title": "AI Ops Engineer (GTM)",
+    "location": "New York (Remote)",
+    "snippet": "Orbital is the AI platform for real estate legal work. Real estate shapes the world around us: our homes, our workplaces and our cultural landmarks. It’s the infrastructure that powers everyday life and is the world's largest asset class. Yet behind every single deal, real estate and legal teams",
+    "placeable": false,
+    "note": "Ops role for sales tooling, not ML engineering"
+  },
+  {
+    "id": "debe5021-4b27-41da-a7f7-f538b9affd49",
+    "company": "Voy",
+    "title": "Compounding In-Process Checker",
+    "location": "Wallingford",
+    "snippet": "Voy is a healthcare platform led by clinicians. We support people managing long-term health conditions with treatment plans backed by real evidence. . Founded in 2018, we started as MANUAL, focusing on hair loss, weight loss and men’s health. As we grew, we realised we could help more people. In",
+    "placeable": false,
+    "note": "Pharmacy role"
+  },
+  {
+    "id": "f5ccd551-138c-432f-87a3-8edf3a9ce0c4",
+    "company": "Wayve",
+    "title": "Software Engineer, Data Ingestion",
+    "location": "Sunnyvale, California USA (Remote)",
+    "snippet": "Before the detail, here's the challenge you'd help us solve. We build the embodied intelligence that moves real vehicles safely, and the ecosystem a billion machines will run on in the future. Very few people in AI can say this. Every role here, whatever the team, plugs into that. Here’s what this",
+    "placeable": false,
+    "note": "Software engineer, no senior level"
+  },
+  {
+    "id": "accb8c95-1023-461c-bbd3-b25be8d6a89c",
+    "company": "Encord",
+    "title": "Senior Engineer, High Performance Data Systems",
+    "location": "London",
+    "snippet": "THE ROLE Most engineers never get to redesign core infrastructure for the next 100x of scale. On Foundations, that's the job. AI teams are generating video, images, 3D sensor data and documents faster than anyone's systems can keep up. Help us build the high-performance data systems behind the AI",
+    "placeable": true,
+    "note": "GREY: senior engineer on data systems. Counts as a senior data engineer?"
+  },
+  {
+    "id": "8f8664c2-9196-48b1-8f97-078d10f97232",
+    "company": "Lila Sciences",
+    "title": "Staff Engineer, Data Platform",
+    "location": "Cambridge, MA USA; San Francisco, CA USA",
+    "snippet": "Your Impact at LILA . Lila Sciences is building the software platform that makes automated scientific discovery possible. At the heart of that platform is data: raw outputs from laboratory instruments, experimental model results, curated public datasets, and the scientific literature that",
+    "placeable": true,
+    "note": "Staff level, data platform engineer"
+  },
+  {
+    "id": "b3c1836b-09e4-4e8f-a8f6-a5d938d57608",
+    "company": "PhysicsX",
+    "title": "Senior People Operations Manager",
+    "location": "New York",
+    "snippet": "About the Role. We're looking for a People Operations Specialist to provide day-to-day People Ops support for our US team — currently our second-largest hub and growing quickly. Reporting to our London-based Head of People Ops & Data, you'll be the main point of contact for everything from",
+    "placeable": false,
+    "note": "People operations"
+  },
+  {
+    "id": "f58c1287-b8b9-4542-8324-70dab98d62c4",
+    "company": "Faculty",
+    "title": "Senior Data Scientist",
+    "location": "Sydney / Melbourne (Remote)",
+    "snippet": "About the role As a Senior Data Scientist, you will lead high-impact AI projects and shape the technical direction of bespoke solutions. This role requires hands-on technical excellence combined with crucial team leadership. You will define data science approaches, design robust software",
+    "placeable": false,
+    "note": "GREY: senior, but a data scientist, not an ML or data engineer"
+  },
+  {
+    "id": "1e25c27e-c210-4011-9c1b-2e213db65803",
+    "company": "Lila Sciences",
+    "title": "ML Scientist,  Multimodal Scientific Data Extraction & Understanding",
+    "location": "Cambridge, MA USA; San Francisco, CA USA",
+    "snippet": "Your Impact at LILA . Lila is building a platform where AI and automation co-evolve to accelerate scientific discovery. We are hiring an ML Scientist to turn unstructured scientific data (papers, figures, tables, spectra, microscopy, and instrument outputs) into structured, actionable insight that",
+    "placeable": false,
+    "note": "ML scientist with no senior level"
+  },
+  {
+    "id": "7d935148-bd7c-4fff-96e6-1754f317944d",
+    "company": "Zocdoc",
+    "title": "Staff Platform Engineer, AI Enablement",
+    "location": "New York, NY",
+    "snippet": "The role emphasizes hands-on technical leadership (~80%) with meaningful input into platform direction (~20%). Your work will abstract operational complexity, define guardrails for safe AI usage, improve testability and safety, and streamline the builder journey across both software-engineering and",
+    "placeable": false,
+    "note": "GREY: staff level, but a platform engineer enabling AI tools, not building ML"
+  },
+  {
+    "id": "9152cf39-ad8a-4b53-a58a-a20b1c222ad0",
+    "company": "Prolific",
+    "title": "Data Engineer",
+    "location": "Remote, UK",
+    "snippet": "The role . We're looking for a Data Engineer to help build scalable data solutions that serve teams across the business—from data scientists and analysts to AI engineers and product teams. You'll contribute to both the underlying platform and the way data is used in our products, working in a",
+    "placeable": false,
+    "note": "Data engineer but no senior level"
+  },
+  {
+    "id": "e6695a4a-9c12-4008-8ebf-703665fe145f",
+    "company": "Allara Health",
+    "title": "Remote Registered Dietitian (1099) | Training Provided",
+    "location": "Delaware (Remote)",
+    "snippet": "The Opportunity We’re hiring Registered Dietitians who want to focus on what matters most: delivering exceptional care to women who have historically been underserved. New grads welcome! No women’s health experience? No problem. All you need is a desire to learn! To learn more about our mission and",
+    "placeable": false,
+    "note": "Dietitian"
+  },
+  {
+    "id": "70c670d4-dcba-42fc-a801-6dcb0f9747ee",
+    "company": "Abacus Insights",
+    "title": "Engineering Manager (Data)",
+    "location": "Nepal",
+    "snippet": "About the Role . The Engineering Manager is a key leader within our Technical Implementation organization, leading a globally distributed team of approximately 10–12 data engineering professionals. This role bridges client delivery, technical execution, and people leadership, with a strong focus on",
+    "placeable": false,
+    "note": "Engineering manager, a people manager role"
+  },
+  {
+    "id": "20baaa02-e58a-4d60-80d8-22738cce29ab",
+    "company": "Wayve",
+    "title": "Principal Data Engineer, Data Quality & Datasets Pipelines",
+    "location": "Sunnyvale, California USA (Remote)",
+    "snippet": "Before the detail, here's the challenge you'd help us solve. We build the embodied intelligence that moves real vehicles safely, and the ecosystem a billion machines will run on in the future. Very few people in AI can say this. Every role here, whatever the team, plugs into that. Here’s what this",
+    "placeable": true,
+    "note": "Principal data engineer"
+  },
+  {
+    "id": "8e915697-916c-4de8-98a2-6b8b5655ccd5",
+    "company": "Accurx",
+    "title": "Head Of Data Protection & DPO",
+    "location": "London (Shoreditch) (Remote)",
+    "snippet": "💬 ACCURX IS SOLVING HEALTHCARE PRODUCTIVITY FOR THE NHS. For decades, the NHS has struggled with fragmented systems that make simple tasks feel impossible. At Accurx, we’re changing that by building a single, system-wide platform that helps every patient get gold-standard, efficient, and joined-up",
+    "placeable": false,
+    "note": "Head of data protection, a legal role"
+  },
+  {
+    "id": "a15b9f77-3d83-41e6-905b-778a6041a8cc",
+    "company": "incident.io",
+    "title": "Commercial Legal Counsel",
+    "location": "San Francisco (Remote)",
+    "snippet": "THE ROLE IN ONE LINE Be a trusted partner to our US teams, helping us close deals faster, navigate complex legal challenges, and build a legal function that scales with the business! WHAT THAT LOOKS LIKE DAY TO DAY The legal team partners with every team at incident.io http://incident.io, from Sales",
+    "placeable": false,
+    "note": "Legal"
+  },
+  {
+    "id": "a4d7ab3e-affe-4eea-b0fd-ee687130463a",
+    "company": "Grow Therapy",
+    "title": "Senior Business Data Analyst, Business Analytics",
+    "location": "New York City (Remote)",
+    "snippet": "The Opportunity: We’re looking for a Senior Business Data Analyst, Business Analytics to help leaders across Grow make decisions with data. You’ll partner with business leaders to scope, design, and build the analytical tools and metrics that answer strategic and operational questions, from defining",
+    "placeable": false,
+    "note": "Business analyst"
+  },
+  {
+    "id": "8575a1e4-fc51-4730-a78c-9413341632b6",
+    "company": "Modal",
+    "title": "Member of Technical Staff - ML Performance",
+    "location": "New York / San Francisco",
+    "snippet": "THE ROLE: We are looking for strong engineers with experience in making ML systems performant at scale. If you are interested in contributing to open-source projects and Modal’s container runtime to push language and diffusion models toward higher throughput and lower latency, we’d love to hear from",
+    "placeable": false,
+    "note": "GREY: ML work, but 'Member of Technical Staff' gives no level"
+  },
+  {
+    "id": "d727f1ec-aeea-45b6-a8cb-ba0362fd02e7",
+    "company": "Causaly",
+    "title": "Senior AI Engineer",
+    "location": "London (Remote)",
+    "snippet": "About us: Causaly is redefining how humans acquire knowledge and develop insights in biomedicine. Our AI-powered platform enables researchers and decision-makers to discover and interpret evidence from millions of scientific publications, clinical trials, regulatory documents, and other complex data",
+    "placeable": true,
+    "note": "GREY: senior AI engineer. Close enough to senior ML engineer?"
+  },
+  {
+    "id": "dcf69365-48c7-4c5c-a356-e510b58729df",
+    "company": "Isomorphic Labs",
+    "title": "Staff Software Engineer (Inference Platform), London",
+    "location": "London",
+    "snippet": "Isomorphic Labs is applying frontier AI to help unlock deeper scientific insights, faster breakthroughs, and life-changing medicines with an ambition to solve all disease. The future is coming. A future enabled and enriched by the incredible power of machine learning. A future in which diseases are",
+    "placeable": true,
+    "note": "GREY: staff engineer on an ML inference platform"
+  },
+  {
+    "id": "dd1a4d0d-26b4-4161-ad20-b9439bde5a44",
+    "company": "Modal",
+    "title": "Field Marketing Manager- London",
+    "location": "London",
+    "snippet": "THE ROLE We’re hiring a Field Marketing Manager in London to help build Modal’s presence across EMEA. You’ll be one of the first marketers on our EMEA team, with real ownership over our field marketing strategy and how we bring the Modal brand and experiences to the region’s key tech hubs. You’ll",
+    "placeable": false,
+    "note": "Marketing"
+  },
+  {
+    "id": "69646bbd-420b-4280-8108-402c69e96124",
+    "company": "Kaluza",
+    "title": "Product Specialist - 12 month FTC",
+    "location": "London, UK (Remote)",
+    "snippet": "Job Title: Product Specialist Location: London / Bristol / Edinburgh UK (Hybrid) Term: 12 months FTC Salary: £47,200 - £59,000 Team: Kaluza Product Specialists (KPS), Product & Tech Operations This role can be located in London, Bristol or Edinburgh, and requires existing right to work in the UK. At",
+    "placeable": false,
+    "note": "Product specialist"
+  },
+  {
+    "id": "d28fd99c-29ba-4d1a-aa46-f5977d172528",
+    "company": "Relation Therapeutics",
+    "title": "Machine Learning Research Engineer",
+    "location": "London",
+    "snippet": "ABOUT RELATION Relation is a sector defining TechBio company developing transformational medicines, with technology at our core. Our ambition is to understand human biology in unprecedented ways, discovering therapies to treat some of life’s most devastating diseases. We leverage single-cell",
+    "placeable": false,
+    "note": "ML research engineer, no senior level"
+  },
+  {
+    "id": "66fb1aac-4b9f-4db9-ad2a-54c2cc71844e",
+    "company": "Neko Health",
+    "title": "Data Science Lead (CV + ML)",
+    "location": "Stockholm / Berlin / London (Remote)",
+    "snippet": "MISSION Neko Health is a health technology company that opened its first clinic in Stockholm in 2018, founded by Daniel Ek and Hjalmar Nilsonne. In one hour, our scan combines radiation-free imaging, heart and circulation measurements, and same-visit blood results with time to talk it through with a",
+    "placeable": false,
+    "note": "GREY: lead level, but data science and likely manages a team"
+  },
+  {
+    "id": "2dbf7cdf-e4d9-4b48-96c5-78c297fe851a",
+    "company": "Modal",
+    "title": "Forward Deployed Engineer - ML",
+    "location": "Stockholm",
+    "snippet": "THE ROLE: We're looking for Forward Deployed ML Engineers who want to work at the intersection of deep technical work and direct customer impact. As an ML FDE, you'll partner with leading AI companies and foundation model labs to help them achieve state-of-the-art performance on their most demanding",
+    "placeable": false,
+    "note": "Customer facing engineer, no senior level"
+  },
+  {
+    "id": "8257e51d-33d5-42ef-9494-d8fb89b2fb33",
+    "company": "Extend",
+    "title": "Senior AI Software Engineer, AI Enablement",
+    "location": "Remote, US",
+    "snippet": "About the Role. The AI Enablement team gives every team at Extend the AI tooling it needs to do its best work. We pair directly with business users in finance, support, claims, sales, recruiting, and operations to understand how they work, then build the agents, connectors, and skills that change",
+    "placeable": true,
+    "note": "GREY: senior AI software engineer"
+  },
+  {
+    "id": "853d07d0-f917-4349-a871-17cba4f3a184",
+    "company": "Lightning AI",
+    "title": "AI Platform Support Engineer (US)",
+    "location": "New York, New York, United States; San Francisco, California, United States; Seattle, Washington, United States",
+    "snippet": "The role follows a Monday–Friday schedule, with working hours from 8:00 AM to 5:00 PM PST. We are not able to provide visa sponsorship for this role at this time. . What You'll Do . Work Directly With ML Engineers . Partner directly with customer engineering teams running training and inference",
+    "placeable": false,
+    "note": "Support engineer"
+  },
+  {
+    "id": "9442c3c2-0745-45c5-b571-f51bea1dccd8",
+    "company": "Monzo",
+    "title": "Lead Machine Learning Scientist, Customer Operations",
+    "location": "Cardiff, London or Remote (UK)",
+    "snippet": "🚀 We’re on a mission to make money work for everyone. We’re waving goodbye to the complicated and confusing ways of traditional banking. After starting as a prepaid card, our product offering has grown a lot in the last 10 years in the UK. As well as personal and business bank accounts, we offer",
+    "placeable": true,
+    "note": "GREY: lead ML scientist. Scientist, not engineer, but builds models"
+  },
+  {
+    "id": "1b5a00a4-d6bd-4ec7-8008-122f45699a04",
+    "company": "PathAI",
+    "title": "Machine Learning Engineer III (Applied Research & Model Development)",
+    "location": "Boston (Onsite), New York (Onsite) Preferred, or Remote",
+    "snippet": "The Opportunity . We are seeking Machine Learning Engineers (Applied Research & Model Development) to tackle unique machine learning challenges to advance medicine and improve patient care. You will work closely with teams across biomedical data science, product development, translational research,",
+    "placeable": true,
+    "note": "GREY: 'Engineer III' usually means senior, but the title does not say senior"
+  },
+  {
+    "id": "9201e71b-2210-4533-a147-356b4e94e74c",
+    "company": "Healthie",
+    "title": "Senior Data Engineer",
+    "location": "Remote",
+    "snippet": "About the role . We're hiring a Senior Data Engineer to lead the design, development, and scaling of our data warehouse and analytics platform — critical systems that give enterprise customers direct access to their own data and power reporting for every team inside Healthie. In this role, you'll",
+    "placeable": true,
+    "note": "Senior data engineer"
+  },
+  {
+    "id": "74a7048c-05c1-4ef7-8323-d3833168b1e2",
+    "company": "Zocdoc",
+    "title": "Director, Partner Product Marketing",
+    "location": "New York, NY",
+    "snippet": "In this role, you will lead and scale a high-performing team of PMMs, pairing deep market insights with visionary audience strategies that accelerate partner adoption and long-term business growth. By staying ahead of where healthcare is going, you’ll paint a clear picture of the future for partners",
+    "placeable": false,
+    "note": "Marketing director"
+  },
+  {
+    "id": "49a1841c-abb7-410f-928c-7a6700e418b5",
+    "company": "Modal",
+    "title": "Member of Technical Staff - Inference Runtime",
+    "location": "San Francisco",
+    "snippet": "THE ROLE: Modal’s Inference Runtime team owns the container runtime stack used to run inference and training workloads across our fleet. We work at the boundary of Linux, containers, filesystems, storage, GPU drivers, and distributed systems. Our goal is to make demanding ML workloads start quickly,",
+    "placeable": false,
+    "note": "GREY: systems work on an inference runtime, no level given"
+  },
+  {
+    "id": "a68f4bcf-00bd-4fc8-8933-55067bdcf657",
+    "company": "Pomelo Care",
+    "title": "Pediatric Registered Nurse (Thu 10a–10p, Sat–Sun 9a–9p ET)",
+    "location": "United States (Remote)",
+    "snippet": "RESPONSIBILITIES OF THE ROLE Your North Star: Provide and facilitate amazing patient-centered clinical care to our pediatric patients. We are currently hiring for the following FT shift: This position consists of three 12-hour shifts per week — Thursdays from 10:00 AM – 10:00 PM ET, and Saturdays",
+    "placeable": false,
+    "note": "Nurse"
+  },
+  {
+    "id": "ecb3541d-871a-478a-92e0-cf93799339b2",
+    "company": "Lila Sciences",
+    "title": "Staff / Principal Research Engineer, AI Safety Mitigations",
+    "location": "Cambridge, MA USA; London, UK; San Francisco, CA USA",
+    "snippet": "Your Impact at LILA . We're building a talent-dense, high-agency AI safety team at Lila that will engage all core teams within the organization (science, model training, lab integration, etc.), to identify and mitigate risks from scientific superintelligence while retaining the core scientific",
+    "placeable": true,
+    "note": "GREY: staff or principal research engineer in AI"
+  },
+  {
+    "id": "fe6a13b4-6314-41ff-baba-69d52f1b94ba",
+    "company": "Limbic",
+    "title": "Senior AI/ML Engineer",
+    "location": "UK (Remote)",
+    "snippet": "The Role As a Senior AI/ML Engineer, you have demonstrated experience in AI product development and will take ownership of translating AI research into products that tangibly improve patients’ lives. You will join one of our two product teams building for the US market, and we will work with you to",
+    "placeable": true,
+    "note": "Senior AI/ML engineer"
+  },
+  {
+    "id": "2acec9f3-e30e-42c5-b476-e6bf221a69c1",
+    "company": "Mimica",
+    "title": "Head/VP of Product (AI Process Insights & Automation)",
+    "location": "United Kingdom / Canada / Virginia / Massachusetts / North Carolina / New York / New Jersey / Pennsylvania / Florida (Remote)",
+    "snippet": "WHAT WE ARE BUILDING Mimica https://www.mimica.ai/careers is an AI-powered process intelligence platform enabling enterprises and individuals to reclaim their most precious resource: time. We've all seen repetitive tasks and redundant processes quietly drain productivity and creativity. Not because",
+    "placeable": false,
+    "note": "Head or VP of product"
+  },
+  {
+    "id": "a84556a7-b84f-4252-a0dd-721cf5d420e6",
+    "company": "Tem",
+    "title": "Senior Staff Machine Learning Engineer - Pricing",
+    "location": "United Kingdom (Remote)",
+    "snippet": "📈 Who We Are: We are rebuilding the energy transaction, making it transparent and fair. We're rebuilding how energy is bought and sold. That means cutting out middlemen, connecting businesses directly with renewable generators, and ensuring every transaction is traceable and transparent. We're a",
+    "placeable": true,
+    "note": "Senior staff ML engineer"
+  },
+  {
+    "id": "b8e92d78-4398-4cf0-b789-b65e80aaa426",
+    "company": "Faculty",
+    "title": "Machine Learning Engineer",
+    "location": "London (Remote)",
+    "snippet": "WHY FACULTY? For the last 12 years, we have deployed AI in mission critical settings where failure is not an option, and helped leading AI labs – including OpenAI, Anthropic and Google Deepmind – to make sure their large language models are safe. In 2026, Faculty became Accenture’s specialist AI",
+    "placeable": false,
+    "note": "ML engineer but no senior level in the title"
+  },
+  {
+    "id": "622dc8b1-4c18-4533-861f-05847d9a488b",
+    "company": "Codat",
+    "title": "Senior AI Engineer",
+    "location": "Remote",
+    "snippet": "THE ROLE Some of the biggest commercial banks in the world already work with us. Their relationship managers would rather spend time with clients than dig through the books to find out what's changed. We're building this for them. We're building the Advisory Intelligence Platform. It puts Codat's",
+    "placeable": true,
+    "note": "GREY: senior AI engineer"
+  },
+  {
+    "id": "0ebc4ece-0456-4120-ae79-5639ef17eba0",
+    "company": "Seldon",
+    "title": "MTS: AI Research Engineer",
+    "location": "London / San Francisco (Remote)",
+    "snippet": "Type: Full Time, Hybrid Team: Research Focus: AI & Agent Systems WHO WE ARE We're a team of founders, engineers, researchers, creatives, and operators building what we believe will be one of the defining companies of the AI era. Some of us came from startups. Some from academia. Some from",
+    "placeable": false,
+    "note": "GREY: AI research engineer, 'MTS' gives no level"
+  },
+  {
+    "id": "fe6ccef6-e31f-4b31-83ff-1ee07d4aa9a5",
+    "company": "Quantexa",
+    "title": "VP Data & AI Platform Engineering",
+    "location": "London (Remote)",
+    "snippet": "The opportunity. Quantexa’s largest customer engagements are now enterprise platform transformations, and we want to replicate that success across strategic customers globally. We are establishing a dedicated platform function for the first time, and we are looking for a player-manager to lead it.",
+    "placeable": false,
+    "note": "VP, a leadership role"
+  },
+  {
+    "id": "de08c1ec-befc-430b-8068-1ed8eaea18ca",
+    "company": "PhysicsX",
+    "title": "Senior Research Machine Learning Engineer",
+    "location": "New York, United States",
+    "snippet": "What you'll do . Work closely with our simulation engineers and research scientists to develop an understanding of the physics and engineering challenges we are solving. Work at the intersection of data science and software engineering to transform prototype implementations to robust",
+    "placeable": true,
+    "note": "Senior research ML engineer"
+  },
+  {
+    "id": "8d0d4eae-d421-4f00-8b5c-a688a6d5fb0d",
+    "company": "Faculty",
+    "title": "Senior Machine Learning Engineer",
+    "location": "London (Remote)",
+    "snippet": "WHY FACULTY? For the last 12 years, we have deployed AI in mission critical settings where failure is not an option, and helped leading AI labs – including OpenAI, Anthropic and Google Deepmind – to make sure their large language models are safe. In 2026, Faculty became Accenture’s specialist AI",
+    "placeable": true,
+    "note": "Senior ML engineer"
+  },
+  {
+    "id": "b7bb2304-f6e2-49da-8565-2063cd895405",
+    "company": "Synthesia",
+    "title": "Senior Lifecycle Manager",
+    "location": "London / UK Remote",
+    "snippet": "THE ROLE Synthesia is growing fast, and lifecycle is how we turn that growth into lasting customer relationships, guiding every user from first signup to real value. Every month we send 150+ emails to 1+ million contacts, and as we launch new products and enter new markets, that scale and its impact",
+    "placeable": false,
+    "note": "Marketing"
+  },
+  {
+    "id": "c39aa183-d3e2-4c8a-ac92-e1420a286955",
+    "company": "Garner Health",
+    "title": "Senior Data Analyst, Reporting",
+    "location": "New York City, New York",
+    "snippet": "the opportunity to do exactly that. You'd be joining a team fundamentally reimagining healthcare in the U.S. — and using AI to scale that impact further and faster than anyone else can. . About the role: . We are seeking an exceptional AI-Native Senior, Data Analyst to join our Reporting team. Our",
+    "placeable": false,
+    "note": "Data analyst"
+  },
+  {
+    "id": "28b2b47f-826a-4eaf-ba77-a19a726e95b6",
+    "company": "Rillet",
+    "title": "Staff Applied AI Engineer, Agent Platform",
+    "location": "New York City (Remote)",
+    "snippet": "WHAT WE DO Rillet serves accounting and finance teams, the financial brains of their companies. Our job is to help them run the numbers with impossible speed, accuracy, and insight. Rillet is the Agentic ERP built for modern finance teams. We help companies automate the most critical parts of",
+    "placeable": true,
+    "note": "Staff applied AI engineer"
+  },
+  {
+    "id": "e0a6fd8e-3c02-44b4-adf5-949a8d4afe82",
+    "company": "Granola",
+    "title": "Security Engineer",
+    "location": "London",
+    "snippet": "In this role, you will be responsible for identifying and mitigating security vulnerabilities within Granola's applications, building security tools, and working closely with our development teams to integrate security throughout our software development lifecycle. You'll help establish a robust",
+    "placeable": false,
+    "note": "Security engineer"
+  },
+  {
+    "id": "f1c4e678-1523-40f9-825b-c107631cd4b9",
+    "company": "Causaly",
+    "title": "Senior AI Engineer",
+    "location": "Athens (Remote)",
+    "snippet": "About us: Causaly is redefining how humans acquire knowledge and develop insights in biomedicine. Our AI-powered platform enables researchers and decision-makers to discover and interpret evidence from millions of scientific publications, clinical trials, regulatory documents, and other complex data",
+    "placeable": true,
+    "note": "GREY: senior AI engineer"
+  },
+  {
+    "id": "ca55df23-1a89-406c-8993-9b926aa6f6ea",
+    "company": "Quantexa",
+    "title": "Product Director",
+    "location": "London (Remote)",
+    "snippet": "The opportunity. Our Product Management team is growing. We need exceptional leaders to take our ambitious goals and turn them into a reality as part of the best team in the company (we’re obviously biased but genuinely believe this!). This is a great opportunity to lead right at the centre of our",
+    "placeable": false,
+    "note": "Product director"
+  },
+  {
+    "id": "d1fc47ad-f43f-4a68-a4ed-de0d3198703e",
+    "company": "Lightning AI",
+    "title": "Data Center Technician",
+    "location": "Lisle, Illinois, United States",
+    "snippet": "In this role, you'll be monitoring some of the world’s most advanced equipment and systems as you support day-to-day hardware, power, and network operations. This is a full-time role, on-site in Lisle, Illinois. We are not able to provide sponsorship for this position. This role also requires",
+    "placeable": false,
+    "note": "Data centre technician"
+  },
+  {
+    "id": "1ea656fc-d729-4cf5-afe0-0c9bddda0741",
+    "company": "incident.io",
+    "title": "Senior Solutions Engineer",
+    "location": "San Francisco (Remote)",
+    "snippet": "THE ROLE IN ONE LINE As a Senior SE at incident.io http://incident.io, you help the best engineering teams in the world stay reliable as they ship faster. You uncover what downtime is really costing them, then wire our platform into their stack and prove it can take them from first alert to final",
+    "placeable": false,
+    "note": "Solutions engineer, a sales role"
+  },
+  {
+    "id": "f5ddd324-b20b-44bd-9d05-bf77a2963b6d",
+    "company": "Liquid AI",
+    "title": "Member of Technical Staff - Research Engineer, Omni",
+    "location": "Boston (Remote)",
+    "snippet": "THE OPPORTUNITY Omni is where Liquid's vision and audio work converges into a single multimodal model, and the next directions, multimodal MoE and token-efficient encoders, are open problems. This is an end-to-end model training role: you will run open research, data, pre- and post-training, evals,",
+    "placeable": false,
+    "note": "GREY: research engineer, 'Member of Technical Staff' gives no level"
+  },
+  {
+    "id": "5c878c31-216b-4afe-9ad9-ed9f1bfb7ab4",
+    "company": "Generate Biomedicines",
+    "title": "Principal Software Engineer, Applied AI",
+    "location": "Somerville, MA",
+    "snippet": "The Role: . Generate Biomedicines is seeking a principal engineer to lead the evolution of our scientific data and analytical tools. Experimental data is central to how we design, evaluate, and improve protein therapeutics. Making that data accessible, interpretable, and trustworthy is essential to",
+    "placeable": true,
+    "note": "GREY: principal software engineer in applied AI"
+  },
+  {
+    "id": "8627b75a-da1e-4235-b470-ce331d0a8fd2",
+    "company": "Allara Health",
+    "title": "Telehealth Endocrinologist (1099)| Evenings, Fridays, and/or Weekends",
+    "location": "Virginia (Remote)",
+    "snippet": "The Opportunity We're hiring board-certified Endocrinologists to provide comprehensive, empathetic, and collaborative care to women, including diagnosis, treatment, and management of chronic and acute conditions. Location: Fully remote within the U.S. Your Impact - Conduct thorough patient",
+    "placeable": false,
+    "note": "Doctor"
+  },
+  {
+    "id": "5ae67d36-be13-4900-b85c-2dbec2bf8e4e",
+    "company": "Signal AI",
+    "title": "Senior AI Native Engineer",
+    "location": "London Office (Remote)",
+    "snippet": "At Signal AI, we use cutting-edge AI technology to offer clarity on decisions that shape businesses and society. We value restless curiosity, creative thinking, and diverse perspectives as we strive to become AI-native. We believe that AI is a collaborator, not just a tool, and we invite passionate",
+    "placeable": false,
+    "note": "GREY: senior, but a software engineer who works with AI tools, not an ML engineer"
+  },
+  {
+    "id": "3b4f73a4-bf8a-44bf-a4a7-c0617923ca61",
+    "company": "Ocrolus",
+    "title": "Lead Credit & Risk Data Science / Analytics",
+    "location": "United States (Remote)",
+    "snippet": "Ocrolus has been building AI for lenders since 2016, long before generative AI. Today our AI workflow and analytics platform processes over 750,000 credit applications every month across small business, mortgage and consumer lending. We combine open- and closed-source AI models with purpose-built",
+    "placeable": false,
+    "note": "Analytics lead, not engineering"
+  },
+  {
+    "id": "453c201c-7d3e-4c9f-85aa-62e291817b0d",
+    "company": "Quantexa",
+    "title": "Lead Data Engineer - Manchester",
+    "location": "Manchester (Remote)",
+    "snippet": "The opportunity. Our Quantexa Delivery team is all about bringing context to data. Technical Leads are drivers within our fast-paced delivery teams, implementing Quantexa’s innovative technology for an ever-expanding list of domains including banking, insurance, government, healthcare. We are",
+    "placeable": true,
+    "note": "Lead data engineer"
+  },
+  {
+    "id": "48bcc237-d90d-4a5c-aba3-d18d3cec942f",
+    "company": "Quantexa",
+    "title": "Data Engineer",
+    "location": "Brussels (Remote)",
+    "snippet": "The opportunity. Our Quantexa Delivery team is all about contextualizing data. As a data engineer, you bring it all together. Working within a fast-paced team, you'll implement Quantexa’s innovative technology for an ever-expanding list of domains including banking, insurance, government,",
+    "placeable": false,
+    "note": "Data engineer but no senior level"
+  },
+  {
+    "id": "73529065-d067-49e0-854e-29ee9c640812",
+    "company": "Accurx",
+    "title": "Senior Data Engineer",
+    "location": "London (Shoreditch) (Remote)",
+    "snippet": "💬 ACCURX IS WHERE CONVERSATIONS HAPPEN WITH AND ABOUT PATIENTS. For decades, the NHS has struggled with fragmented systems that make simple tasks feel impossible. We’re changing that by building a single, system-wide platform that connects everyone through communication. What started as a way for",
+    "placeable": true,
+    "note": "Senior data engineer"
+  }
+]

@@ -10,7 +10,7 @@ export interface Label {
   location: string | null;
   snippet: string;
   placeable: boolean;
-  function: Fn;
+  function?: Fn;
   note?: string;
 }
 

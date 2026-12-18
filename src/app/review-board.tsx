@@ -81,6 +81,20 @@ function ago(date: string | null, now: number): { label: string; tone: "fresh" |
   return { label, tone: days <= 7 ? "fresh" : days <= 14 ? "warm" : "old" };
 }
 
+/**
+ * A ready-made web search for the hiring manager, opened by the reviewer in a new tab.
+ * Nothing is fetched or scraped by the app: a person clicks, reads and decides.
+ */
+function findUrl(company: string, title: string, linkedin: boolean): string {
+  const titles = title
+    .split(/\s+or\s+/i)
+    .flatMap((t) => (/^cto$/i.test(t.trim()) ? ["CTO", "Chief Technology Officer"] : /^vp engineering$/i.test(t.trim()) ? ["VP Engineering", "VP of Engineering"] : [t.trim()]))
+    .map((t) => `"${t}"`)
+    .join(" OR ");
+  const q = `${linkedin ? "site:linkedin.com/in " : ""}"${company}" (${titles})`;
+  return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+}
+
 function Tick() {
   return (
     <svg className="tick" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
@@ -405,7 +419,25 @@ function Card({ item, name, now, delay, onDone }: { item: Item; name: string; no
 
       <p className="contact">
         <span className="eyebrow">Contact</span> <strong>{item.contact.name ? `${item.contact.name}, ${item.contact.title}` : item.contact.title}</strong> <span className="muted">{item.contact.reason}</span>
+        {item.contact.name && item.contact.source && (
+          <>
+            {" "}
+            <a href={item.contact.source} target="_blank" rel="noreferrer">
+              Source ↗
+            </a>
+          </>
+        )}
       </p>
+      {!item.contact.name && item.contact.title && (
+        <div className="find">
+          <a className="findbtn" href={findUrl(c.name, item.contact.title, false)} target="_blank" rel="noreferrer">
+            Find this person ↗
+          </a>
+          <a href={findUrl(c.name, item.contact.title, true)} target="_blank" rel="noreferrer">
+            Search LinkedIn profiles ↗
+          </a>
+        </div>
+      )}
 
       {item.checkFirst.length > 0 && (
         <ul className="check">

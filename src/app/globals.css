@@ -549,6 +549,29 @@ button.tab.on .n {
   font-size: 0.88rem;
 }
 
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.findbtn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(139 108 255 / 0.35);
+  background: rgb(139 108 255 / 0.1);
+  color: var(--glass-ink);
+  transition: background 0.15s, transform 0.12s;
+}
+
+.findbtn:hover {
+  background: rgb(139 108 255 / 0.2);
+  text-decoration: none;
+}
+
 /* The message, shown like a note */
 .note {
   background: var(--soft);
