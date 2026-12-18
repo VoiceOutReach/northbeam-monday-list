@@ -613,6 +613,35 @@ button.tab.on .n {
   font-weight: 700;
 }
 
+/* After approval: the two things Alex does next, each with a copy button */
+.next {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ok) 35%, var(--line));
+  background: color-mix(in srgb, var(--ok-bg) 55%, transparent);
+  animation: rise 0.4s ease both;
+}
+
+.next ol {
+  margin: 6px 0 8px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.next li > span {
+  margin-right: 10px;
+}
+
+button.copy {
+  min-height: 32px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  background: var(--card);
+}
+
 /* Smooth open and close for "Send back" and "Write your own" */
 .panel {
   display: grid;

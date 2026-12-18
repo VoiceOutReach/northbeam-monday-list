@@ -131,6 +131,32 @@ function CountUp({ value }: { value: number }) {
   return <>{shown}</>;
 }
 
+/** Copies text for pasting into LinkedIn. Falls back to a hidden text box where the clipboard API is blocked. */
+function CopyButton({ text, label }: { text: string; label: string }) {
+  const [done, setDone] = useState(false);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    setDone(true);
+    setTimeout(() => setDone(false), 1800);
+  }
+  return (
+    <button className="ghost copy" onClick={copy} aria-live="polite">
+      {done ? "Copied ✓" : label}
+    </button>
+  );
+}
+
 function Skeleton() {
   return (
     <main className="wrap" aria-busy="true">
@@ -485,6 +511,29 @@ function Card({ item, name, now, delay, onDone }: { item: Item; name: string; no
           <textarea value={comment} onChange={(e) => setComment(e.target.value)} rows={3} placeholder="What should change?" aria-label="What should change?" />
         </div>
       </div>
+
+      {(item.status === "approved" || item.status === "rewritten") && (
+        <div className="next">
+          <span className="eyebrow">What to do next</span>
+          <ol>
+            <li>
+              <span>
+                <strong>Today.</strong> Send the connection request on LinkedIn.
+              </span>
+              <CopyButton text={message} label="Copy step 1" />
+            </li>
+            {item.followUp && (
+              <li>
+                <span>
+                  <strong>Two days after they accept.</strong> Send the message.
+                </span>
+                <CopyButton text={item.followUp} label="Copy step 2" />
+              </li>
+            )}
+          </ol>
+          <p className="small muted">Nothing is sent from this page. You paste and send it yourself.</p>
+        </div>
+      )}
 
       <div className="actions">
         {mode === "none" && (
