@@ -24,11 +24,23 @@ type Item = {
   decisions: Decision[];
 };
 type Company = { name: string; city: string | null; list: string; icpFit: boolean; icpNotes: string[]; protectedUntil: string | null; signalSummary: string | null; signalDate: string | null };
+type RunStats = {
+  seeded?: number;
+  boardsOk?: number;
+  boardErrors?: string[];
+  added?: number;
+  updated?: number;
+  closed?: number;
+  reopened?: number;
+  cacheHits?: number;
+  modelCalls?: number;
+  costUsd?: number;
+};
 type Data = {
   agency: string;
   weekOf: string;
   week: number;
-  lastRun: { started_at: string; status: string } | null;
+  lastRun: { started_at: string; finished_at?: string | null; status: string; stats?: RunStats | null } | null;
   counts: Record<string, number>;
   items: Item[];
   heldOut: Array<{ name: string; until: string; list: string; signalSummary: string | null }>;
@@ -284,6 +296,8 @@ export default function ReviewBoard() {
         </div>
       </section>
 
+      <RunPanel lastRun={data.lastRun} onDone={load} />
+
       <nav className="tabs" aria-label="Filter by status">
         {FILTERS.map((f) => (
           <button key={f.key} className={`tab ${filter === f.key ? "on" : ""}`} aria-pressed={filter === f.key} onClick={() => setFilter(f.key)}>
@@ -373,6 +387,118 @@ export default function ReviewBoard() {
         </div>
       </details>
     </main>
+  );
+}
+
+/**
+ * The weekly run: what the last one did, and a button to run it again now. A rerun is safe by design:
+ * no duplicate ads, no second model charge for an ad already read, and no change to any decision.
+ * The run key is asked for each time and kept only in memory, so the open page cannot be used to trigger runs.
+ */
+function RunPanel({ lastRun, onDone }: { lastRun: Data["lastRun"]; onDone: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [key, setKey] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [bad, setBad] = useState(false);
+  const st = lastRun?.stats ?? null;
+  const secs = lastRun?.finished_at ? Math.max(1, Math.round((Date.parse(lastRun.finished_at) - Date.parse(lastRun.started_at)) / 1000)) : null;
+
+  async function run() {
+    if (!key.trim()) return;
+    setBusy(true);
+    setBad(false);
+    setMsg("Reading the job boards. This takes up to a minute…");
+    try {
+      const res = await fetch("/api/run", { headers: { Authorization: `Bearer ${key.trim()}` }, cache: "no-store" });
+      const json = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        setBad(true);
+        setMsg("That run key is not right.");
+      } else if (!res.ok) {
+        setBad(true);
+        setMsg(json.error ?? "The run failed. Nothing was changed.");
+      } else {
+        const s = json.stats ?? {};
+        setMsg(`Done in ${json.seconds}s. ${s.added ?? 0} new ads, ${s.closed ?? 0} closed, ${s.cacheHits ?? 0} already read and not paid for again, ${s.modelCalls ?? 0} model calls, $${(s.costUsd ?? 0).toFixed(4)}. No decision was touched.`);
+        setOpen(false);
+        setKey("");
+        onDone();
+      }
+    } catch {
+      setBad(true);
+      setMsg("Could not reach the server.");
+    }
+    setBusy(false);
+  }
+
+  return (
+    <section className="runpanel" aria-label="Weekly run">
+      <div className="runhead">
+        <div>
+          <span className="eyebrow">Safe weekly run</span>
+          <p className="runline">
+            {lastRun ? (
+              <>
+                Last run {fmtDate(lastRun.started_at, true)}
+                {secs ? `, ${secs}s` : ""}. Runs by itself every Monday at 06:00.
+              </>
+            ) : (
+              "No run yet. Runs by itself every Monday at 06:00."
+            )}
+          </p>
+        </div>
+        <button className="ghost" onClick={() => setOpen((v) => !v)} disabled={busy}>
+          {busy ? "Running…" : "Run it again now"}
+        </button>
+      </div>
+      {st && (
+        <div className="runstats">
+          <span>
+            <strong>{st.boardsOk ?? 0}</strong> job boards read
+          </span>
+          <span>
+            <strong>{st.added ?? 0}</strong> new ads
+          </span>
+          <span>
+            <strong>{st.closed ?? 0}</strong> marked closed
+          </span>
+          <span>
+            <strong>{(st.cacheHits ?? 0).toLocaleString("en-GB")}</strong> already read, not paid for again
+          </span>
+          <span>
+            <strong>{st.modelCalls ?? 0}</strong> model calls
+          </span>
+          <span>
+            <strong>${(st.costUsd ?? 0).toFixed(4)}</strong> spent
+          </span>
+          {(st.boardErrors?.length ?? 0) > 0 && <span className="warn">{st.boardErrors!.length} board could not be read, its old data was kept</span>}
+        </div>
+      )}
+      <div className={`panel ${open ? "open" : ""}`} inert={!open}>
+        <div>
+          <form
+            className="runform"
+            onSubmit={(e) => {
+              e.preventDefault();
+              void run();
+            }}
+          >
+            <input type="password" value={key} onChange={(e) => setKey(e.target.value)} placeholder="Run key" aria-label="Run key" autoComplete="off" />
+            <button type="submit" disabled={busy || !key.trim()}>
+              {busy ? "Running…" : "Start the run"}
+            </button>
+            <span className="small muted">The key stops strangers starting runs. It is not saved.</span>
+          </form>
+        </div>
+      </div>
+      {msg && (
+        <p className={`runmsg ${bad ? "error" : ""}`} role="status">
+          {msg}
+        </p>
+      )}
+      <p className="small muted">A rerun never creates duplicates, never pays twice for an ad it has read, and never changes a decision you made.</p>
+    </section>
   );
 }
 
