@@ -51,7 +51,7 @@
     "location": "London",
     "snippet": "THE ROLE Most engineers never get to redesign core infrastructure for the next 100x of scale. On Foundations, that's the job. AI teams are generating video, images, 3D sensor data and documents faster than anyone's systems can keep up. Help us build the high-performance data systems behind the AI",
     "placeable": true,
-    "note": "GREY: senior engineer on data systems. Counts as a senior data engineer?"
+    "note": "Senior engineer on data systems. Counts as a senior data engineer"
   },
   {
     "id": "8f8664c2-9196-48b1-8f97-078d10f97232",
@@ -78,7 +78,7 @@
     "location": "Sydney / Melbourne (Remote)",
     "snippet": "About the role As a Senior Data Scientist, you will lead high-impact AI projects and shape the technical direction of bespoke solutions. This role requires hands-on technical excellence combined with crucial team leadership. You will define data science approaches, design robust software",
     "placeable": false,
-    "note": "GREY: senior, but a data scientist, not an ML or data engineer"
+    "note": "Senior, but a data scientist, not an ML or data engineer"
   },
   {
     "id": "1e25c27e-c210-4011-9c1b-2e213db65803",
@@ -96,7 +96,7 @@
     "location": "New York, NY",
     "snippet": "The role emphasizes hands-on technical leadership (~80%) with meaningful input into platform direction (~20%). Your work will abstract operational complexity, define guardrails for safe AI usage, improve testability and safety, and streamline the builder journey across both software-engineering and",
     "placeable": false,
-    "note": "GREY: staff level, but a platform engineer enabling AI tools, not building ML"
+    "note": "Staff level, but a platform engineer enabling AI tools, not building ML"
   },
   {
     "id": "9152cf39-ad8a-4b53-a58a-a20b1c222ad0",
@@ -167,8 +167,8 @@
     "title": "Member of Technical Staff - ML Performance",
     "location": "New York / San Francisco",
     "snippet": "THE ROLE: We are looking for strong engineers with experience in making ML systems performant at scale. If you are interested in contributing to open-source projects and Modal’s container runtime to push language and diffusion models toward higher throughput and lower latency, we’d love to hear from",
-    "placeable": false,
-    "note": "GREY: ML work, but 'Member of Technical Staff' gives no level"
+    "placeable": true,
+    "note": "ML work, but 'Member of Technical Staff' I"
   },
   {
     "id": "d727f1ec-aeea-45b6-a8cb-ba0362fd02e7",
@@ -177,7 +177,7 @@
     "location": "London (Remote)",
     "snippet": "About us: Causaly is redefining how humans acquire knowledge and develop insights in biomedicine. Our AI-powered platform enables researchers and decision-makers to discover and interpret evidence from millions of scientific publications, clinical trials, regulatory documents, and other complex data",
     "placeable": true,
-    "note": "GREY: senior AI engineer. Close enough to senior ML engineer?"
+    "note": "Senior AI engineer. Close enough to senior ML engineer?"
   },
   {
     "id": "dcf69365-48c7-4c5c-a356-e510b58729df",
@@ -186,7 +186,7 @@
     "location": "London",
     "snippet": "Isomorphic Labs is applying frontier AI to help unlock deeper scientific insights, faster breakthroughs, and life-changing medicines with an ambition to solve all disease. The future is coming. A future enabled and enriched by the incredible power of machine learning. A future in which diseases are",
     "placeable": true,
-    "note": "GREY: staff engineer on an ML inference platform"
+    "note": "Staff engineer on an ML inference platform"
   },
   {
     "id": "dd1a4d0d-26b4-4161-ad20-b9439bde5a44",
@@ -222,7 +222,7 @@
     "location": "Stockholm / Berlin / London (Remote)",
     "snippet": "MISSION Neko Health is a health technology company that opened its first clinic in Stockholm in 2018, founded by Daniel Ek and Hjalmar Nilsonne. In one hour, our scan combines radiation-free imaging, heart and circulation measurements, and same-visit blood results with time to talk it through with a",
     "placeable": false,
-    "note": "GREY: lead level, but data science and likely manages a team"
+    "note": "Lead level, but data science and likely manages a team"
   },
   {
     "id": "2dbf7cdf-e4d9-4b48-96c5-78c297fe851a",
@@ -240,7 +240,7 @@
     "location": "Remote, US",
     "snippet": "About the Role. The AI Enablement team gives every team at Extend the AI tooling it needs to do its best work. We pair directly with business users in finance, support, claims, sales, recruiting, and operations to understand how they work, then build the agents, connectors, and skills that change",
     "placeable": true,
-    "note": "GREY: senior AI software engineer"
+    "note": "Senior AI software engineer"
   },
   {
     "id": "853d07d0-f917-4349-a871-17cba4f3a184",
@@ -258,7 +258,7 @@
     "location": "Cardiff, London or Remote (UK)",
     "snippet": "🚀 We’re on a mission to make money work for everyone. We’re waving goodbye to the complicated and confusing ways of traditional banking. After starting as a prepaid card, our product offering has grown a lot in the last 10 years in the UK. As well as personal and business bank accounts, we offer",
     "placeable": true,
-    "note": "GREY: lead ML scientist. Scientist, not engineer, but builds models"
+    "note": "Lead ML scientist. Scientist, not engineer, but builds models"
   },
   {
     "id": "1b5a00a4-d6bd-4ec7-8008-122f45699a04",
@@ -267,7 +267,7 @@
     "location": "Boston (Onsite), New York (Onsite) Preferred, or Remote",
     "snippet": "The Opportunity . We are seeking Machine Learning Engineers (Applied Research & Model Development) to tackle unique machine learning challenges to advance medicine and improve patient care. You will work closely with teams across biomedical data science, product development, translational research,",
     "placeable": true,
-    "note": "GREY: 'Engineer III' usually means senior, but the title does not say senior"
+    "note": "Engineer III' usually means senior, but the title does not say senior"
   },
   {
     "id": "9201e71b-2210-4533-a147-356b4e94e74c",
@@ -294,7 +294,7 @@
     "location": "San Francisco",
     "snippet": "THE ROLE: Modal’s Inference Runtime team owns the container runtime stack used to run inference and training workloads across our fleet. We work at the boundary of Linux, containers, filesystems, storage, GPU drivers, and distributed systems. Our goal is to make demanding ML workloads start quickly,",
     "placeable": false,
-    "note": "GREY: systems work on an inference runtime, no level given"
+    "note": "Systems work on an inference runtime, no level given"
   },
   {
     "id": "a68f4bcf-00bd-4fc8-8933-55067bdcf657",
@@ -312,7 +312,7 @@
     "location": "Cambridge, MA USA; London, UK; San Francisco, CA USA",
     "snippet": "Your Impact at LILA . We're building a talent-dense, high-agency AI safety team at Lila that will engage all core teams within the organization (science, model training, lab integration, etc.), to identify and mitigate risks from scientific superintelligence while retaining the core scientific",
     "placeable": true,
-    "note": "GREY: staff or principal research engineer in AI"
+    "note": "Staff or principal research engineer in AI"
   },
   {
     "id": "fe6a13b4-6314-41ff-baba-69d52f1b94ba",
@@ -357,7 +357,7 @@
     "location": "Remote",
     "snippet": "THE ROLE Some of the biggest commercial banks in the world already work with us. Their relationship managers would rather spend time with clients than dig through the books to find out what's changed. We're building this for them. We're building the Advisory Intelligence Platform. It puts Codat's",
     "placeable": true,
-    "note": "GREY: senior AI engineer"
+    "note": "Senior AI engineer"
   },
   {
     "id": "0ebc4ece-0456-4120-ae79-5639ef17eba0",
@@ -366,7 +366,7 @@
     "location": "London / San Francisco (Remote)",
     "snippet": "Type: Full Time, Hybrid Team: Research Focus: AI & Agent Systems WHO WE ARE We're a team of founders, engineers, researchers, creatives, and operators building what we believe will be one of the defining companies of the AI era. Some of us came from startups. Some from academia. Some from",
     "placeable": false,
-    "note": "GREY: AI research engineer, 'MTS' gives no level"
+    "note": "AI research engineer, 'MTS' gives no level"
   },
   {
     "id": "fe6ccef6-e31f-4b31-83ff-1ee07d4aa9a5",
@@ -438,7 +438,7 @@
     "location": "Athens (Remote)",
     "snippet": "About us: Causaly is redefining how humans acquire knowledge and develop insights in biomedicine. Our AI-powered platform enables researchers and decision-makers to discover and interpret evidence from millions of scientific publications, clinical trials, regulatory documents, and other complex data",
     "placeable": true,
-    "note": "GREY: senior AI engineer"
+    "note": "Senior AI engineer"
   },
   {
     "id": "ca55df23-1a89-406c-8993-9b926aa6f6ea",
@@ -474,7 +474,7 @@
     "location": "Boston (Remote)",
     "snippet": "THE OPPORTUNITY Omni is where Liquid's vision and audio work converges into a single multimodal model, and the next directions, multimodal MoE and token-efficient encoders, are open problems. This is an end-to-end model training role: you will run open research, data, pre- and post-training, evals,",
     "placeable": false,
-    "note": "GREY: research engineer, 'Member of Technical Staff' gives no level"
+    "note": "Research engineer, 'Member of Technical Staff' gives no level"
   },
   {
     "id": "5c878c31-216b-4afe-9ad9-ed9f1bfb7ab4",
@@ -483,7 +483,7 @@
     "location": "Somerville, MA",
     "snippet": "The Role: . Generate Biomedicines is seeking a principal engineer to lead the evolution of our scientific data and analytical tools. Experimental data is central to how we design, evaluate, and improve protein therapeutics. Making that data accessible, interpretable, and trustworthy is essential to",
     "placeable": true,
-    "note": "GREY: principal software engineer in applied AI"
+    "note": "Principal software engineer in applied AI"
   },
   {
     "id": "8627b75a-da1e-4235-b470-ce331d0a8fd2",
@@ -501,7 +501,7 @@
     "location": "London Office (Remote)",
     "snippet": "At Signal AI, we use cutting-edge AI technology to offer clarity on decisions that shape businesses and society. We value restless curiosity, creative thinking, and diverse perspectives as we strive to become AI-native. We believe that AI is a collaborator, not just a tool, and we invite passionate",
     "placeable": false,
-    "note": "GREY: senior, but a software engineer who works with AI tools, not an ML engineer"
+    "note": "Senior, but a software engineer who works with AI tools, not an ML engineer"
   },
   {
     "id": "3b4f73a4-bf8a-44bf-a4a7-c0617923ca61",
