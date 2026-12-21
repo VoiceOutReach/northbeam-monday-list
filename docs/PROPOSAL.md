@@ -18,5 +18,5 @@
 **What could go wrong.**
 - A repost can be housekeeping, not a failed search. Some boards refresh dates automatically. The 21 day gap rule cuts most of this, and the alert shows both dates so Alex can judge.
 - History is thin at first. The system only knows what it has seen since 17 December, plus the first posted dates boards publish. Lever and Workable publish less than Greenhouse and Ashby.
-- Contacts go stale. Nine of this week's 19 companies had no public name for the hiring manager, and three seed records were wrong on size or ownership. Every alert keeps the "check first" note and nothing sends without Alex.
+- Contacts go stale. None of this week's three companies names its hiring manager in public, and six seed records have been wrong on size, stage or ownership. Every alert keeps the "check first" note and nothing sends without Alex.
 - More alerts could mean more unsolicited messages. The cap stays at Alex's approval, one message per company, with protected clients held out.

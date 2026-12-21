@@ -1,75 +1,59 @@
 {
-  "ranAt": "2026-12-18",
+  "ranAt": "2026-12-21",
   "model": "gpt-5.4-nano",
   "labels": 60,
-  "positives": 21,
+  "positives": 18,
   "keyword": {
     "tp": 7,
     "fp": 0,
-    "fn": 14,
-    "tn": 39,
+    "fn": 11,
+    "tn": 42,
     "precision": 1,
-    "recall": 0.333,
-    "f1": 0.5
+    "recall": 0.389,
+    "f1": 0.56
+  },
+  "modelOnly": {
+    "tp": 17,
+    "fp": 8,
+    "fn": 1,
+    "tn": 34,
+    "precision": 0.68,
+    "recall": 0.944,
+    "f1": 0.791
   },
   "classifier": {
-    "tp": 19,
-    "fp": 7,
-    "fn": 2,
-    "tn": 32,
-    "precision": 0.731,
-    "recall": 0.905,
-    "f1": 0.809
+    "tp": 17,
+    "fp": 2,
+    "fn": 1,
+    "tn": 40,
+    "precision": 0.895,
+    "recall": 0.944,
+    "f1": 0.919
   },
   "pipeline": {
-    "tp": 19,
-    "fp": 7,
-    "fn": 2,
-    "tn": 32,
-    "precision": 0.731,
-    "recall": 0.905,
-    "f1": 0.809
+    "tp": 17,
+    "fp": 2,
+    "fn": 1,
+    "tn": 40,
+    "precision": 0.895,
+    "recall": 0.944,
+    "f1": 0.919
   },
-  "costPer100Usd": 0.01277,
+  "costPer100Usd": 0.01434,
   "tokensPer100": {
-    "input": 17170,
-    "output": 7470
+    "input": 17290,
+    "output": 8703
   },
   "falsePositives": [
     {
       "company": "Faculty",
       "title": "Machine Learning Engineer",
-      "why": "No senior level in the title"
-    },
-    {
-      "company": "Relation Therapeutics",
-      "title": "Machine Learning Research Engineer",
-      "why": "No senior level in the title"
-    },
-    {
-      "company": "Modal",
-      "title": "Member of Technical Staff - Inference Runtime",
-      "why": "Title gives no level"
-    },
-    {
-      "company": "Liquid AI",
-      "title": "Member of Technical Staff - Research Engineer, Omni",
-      "why": "Title gives no level"
-    },
-    {
-      "company": "Grow Therapy",
-      "title": "Senior Business Data Analyst, Business Analytics",
-      "why": "Analyst, not engineering"
-    },
-    {
-      "company": "Neko Health",
-      "title": "Data Science Lead (CV + ML)",
-      "why": "Data science lead, likely a manager"
+      "why": "No level in the title; the model assumed senior"
     },
     {
       "company": "Signal AI",
       "title": "Senior AI Native Engineer",
-      "why": "Software engineer who works with AI tools"
+      "why": "AI in the title, not in the job: a software role"
     }
   ],
   "falseNegatives": [
@@ -77,16 +61,172 @@
       "company": "Extend",
       "title": "Senior AI Software Engineer, AI Enablement",
       "why": "Read as agent tooling, not model engineering"
-    },
-    {
-      "company": "Quantexa",
-      "title": "Lead Data Engineer - Manchester",
-      "why": "Read 'Lead' as a manager"
     }
   ],
-  "earlierRun": {
-    "note": "Same prompt and model on the first version of the labels (20 positives), earlier the same day",
-    "precision": 0.704,
-    "recall": 0.95
-  }
+  "labelChanges": [
+    {
+      "company": "Monzo",
+      "title": "Lead Machine Learning Scientist, Customer Operations",
+      "from": true,
+      "to": false,
+      "why": "A scientist role; Alex's roles list is engineers only"
+    },
+    {
+      "company": "Modal",
+      "title": "Member of Technical Staff - ML Performance",
+      "from": true,
+      "to": false,
+      "why": "No level stated; Alex places Senior, Staff and Principal"
+    },
+    {
+      "company": "Encord",
+      "title": "Senior Engineer, High Performance Data Systems",
+      "from": true,
+      "to": false,
+      "why": "The ad is a distributed systems role in Rust, C++ and Go, not data engineering"
+    }
+  ],
+  "onLabelsBeforeReview": {
+    "positives": 21,
+    "note": "The three changed labels are all ones the run now says no to",
+    "tp": 17,
+    "fp": 2,
+    "fn": 4,
+    "tn": 37,
+    "precision": 0.895,
+    "recall": 0.81
+  },
+  "earlierRuns": [
+    {
+      "date": "2026-12-18",
+      "note": "Model only, no code checks, labels before the review (21 positives)",
+      "precision": 0.731,
+      "recall": 0.905
+    },
+    {
+      "date": "2026-12-18",
+      "note": "Same, earlier the same day on the first version of the labels (20 positives)",
+      "precision": 0.704,
+      "recall": 0.95
+    }
+  ],
+  "errors": [
+    {
+      "title": "Machine Learning Engineer",
+      "company": "Faculty",
+      "truth": false,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Machine Learning Engineer; title implies senior and ML model work.",
+      "note": "ML engineer but no senior level in the title"
+    },
+    {
+      "title": "Staff Engineer, Data Platform",
+      "company": "Lila Sciences",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Staff Engineer, Data Platform; staff-level data platform role.",
+      "note": "Staff level, data platform engineer"
+    },
+    {
+      "title": "Senior AI Engineer",
+      "company": "Causaly",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Senior AI Engineer; AI/ML systems implied by title and role context.",
+      "note": "Senior AI engineer. Close enough to senior ML engineer?"
+    },
+    {
+      "title": "Staff Software Engineer (Inference Platform), London",
+      "company": "Isomorphic Labs",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Staff Software Engineer (Inference Platform); ML model inference platform work.",
+      "note": "Staff engineer on an ML inference platform"
+    },
+    {
+      "title": "Senior AI Software Engineer, AI Enablement",
+      "company": "Extend",
+      "truth": true,
+      "keyword": false,
+      "model": false,
+      "modelReason": "“Senior AI Software Engineer” focuses on building agents/connectors, not ML model work.",
+      "note": "Senior AI software engineer"
+    },
+    {
+      "title": "Machine Learning Engineer III (Applied Research & Model Development)",
+      "company": "PathAI",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "“Machine Learning Engineer III” aligns to senior applied ML/model development.",
+      "note": "Engineer III' usually means senior, but the title does not say senior"
+    },
+    {
+      "title": "Staff / Principal Research Engineer, AI Safety Mitigations",
+      "company": "Lila Sciences",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Staff/Principal Research Engineer for AI safety mitigations; builds/uses ML models.",
+      "note": "Staff or principal research engineer in AI"
+    },
+    {
+      "title": "Senior AI Engineer",
+      "company": "Codat",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Senior AI Engineer building an advisory intelligence platform.",
+      "note": "Senior AI engineer"
+    },
+    {
+      "title": "Staff Applied AI Engineer, Agent Platform",
+      "company": "Rillet",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Staff Applied AI Engineer (Agent Platform); ML-focused at staff level.",
+      "note": "Staff applied AI engineer"
+    },
+    {
+      "title": "Senior AI Engineer",
+      "company": "Causaly",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Senior AI engineer; platform uses AI to discover and interpret biomedical evidence.",
+      "note": "Senior AI engineer"
+    },
+    {
+      "title": "Principal Software Engineer, Applied AI",
+      "company": "Generate Biomedicines",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Principal engineer for applied AI tools; involves scientific data and evaluation.",
+      "note": "Principal software engineer in applied AI"
+    },
+    {
+      "title": "Senior AI Native Engineer",
+      "company": "Signal AI",
+      "truth": false,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Senior AI Native Engineer; role indicates building/using cutting-edge AI technology.",
+      "note": "Senior, but a software engineer who works with AI tools, not an ML engineer"
+    },
+    {
+      "title": "Lead Data Engineer - Manchester",
+      "company": "Quantexa",
+      "truth": true,
+      "keyword": false,
+      "model": true,
+      "modelReason": "Lead Data Engineer; data engineering delivery work implies senior individual contributor.",
+      "note": "Lead data engineer"
+    }
+  ]
 }
