@@ -27,7 +27,7 @@ This week's list is 3 cards: Tem, Rillet and Tennr. Each says who to find, becau
 
 | Part | Asked for | Where |
 |---|---|---|
-| B1 | Seed list of 150+ plausible clients, method documented | 158 plausible of 180, see "How the seed list was built" |
+| B1 | Seed list of 150+ plausible clients, method documented | 156 plausible of 180, see "How the seed list was built" |
 | B1 | Classify roles, protected clients, repost or volume signal, three lists | Live on the review page, both signals built |
 | B2 | No duplicates, no paying twice, closed not deleted, decisions never changed, changed drafts flagged | "Safe weekly run" panel on the page, 61 tests |
 | B3 | 50+ hand labels, precision and recall vs a keyword baseline, cost per 100, error patterns | 60 labels, [evals/](evals/README.md) |
@@ -62,12 +62,12 @@ First live run: 3,919 ads, 81 seconds, $0.06. Second run: 9 seconds, $0, no dupl
 
 ## How the seed list was built
 
-180 companies in [src/data/seed-companies.json](src/data/seed-companies.json), 157 of them plausible Northbeam clients.
+180 companies in [src/data/seed-companies.json](src/data/seed-companies.json), 156 of them plausible Northbeam clients. In the 21 December run, 10 of those 156 were ruled out because their own job ads say no agencies.
 
 1. I listed companies that match Alex's intake form: fintech, healthtech or B2B software, Series A to C, 30 to 500 staff, based in London, Manchester, New York or Boston. Sources were public funding news, VC portfolio job pages and companies already seen while researching Part A.
 2. For each, I looked for a public job board on Greenhouse, Ashby, Lever or Workable and checked the board was really that company. Sixteen name matches were the wrong company and were dropped.
 3. Industry, stage, size and city were typed by hand from public pages. Sizes are approximate.
-4. 23 companies are kept on purpose although they break a rule (too big, too late a stage, wrong industry, acquired). They prove the rules hold them out. Six plausible companies have no supported job board, so they are listed but no roles are pulled.
+4. 24 companies break a rule (too big, too late a stage, wrong industry, wrong city, acquired). 23 are kept on purpose to prove the rules hold them out. Garner Health joined them on 21 December, when a second check found a Series D. Six plausible companies have no supported job board, so they are listed but no roles are pulled.
 
 ## Measured, not claimed
 
