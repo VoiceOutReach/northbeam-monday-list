@@ -62,7 +62,7 @@ export function keywordBaseline(title: string): { placeable: boolean; function: 
  * The launch brief's roles: Senior, Staff and Principal ML Engineer; Senior Data Engineer; ML Platform Engineer.
  */
 const NOT_ALEXS_ROLE =
-  /\b(scientists?|researchers?|analysts?|model developers?|actuar\w*|solutions?|sales|pre-?sales|forward[- ]deployed|architects?|support|advocates?|evangelists?|consultants?|product managers?|program managers?|project managers?|designers?|recruiters?|writers?)\b/i;
+  /\b(scientists?|data science|researchers?|analysts?|model developers?|actuar\w*|solutions?|sales|pre-?sales|forward[- ]deployed|architects?|support|advocates?|evangelists?|consultants?|product managers?|program managers?|project managers?|designers?|recruiters?|writers?)\b/i;
 const ML_TITLE =
   /\b(machine learning|ml|mle|mlops|llmops|ai|a\.i\.|artificial intelligence|genai|gen ai|generative|llms?|nlp|computer vision|deep learning|perception|recommend\w*|ranking|personali[sz]ation|inference|models?)\b/i;
 const DATA_TITLE = /\bdata (engineer\w*|platform|infrastructure|pipelines?)\b/i;

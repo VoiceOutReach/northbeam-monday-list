@@ -4,7 +4,7 @@ import { places, allowedPlaces } from "./geo";
 import { pickContact } from "./contacts";
 import { draftFollowUp, draftMessage } from "./copy";
 import { protectedUntil } from "./protected";
-import { detectSignals, effectivePlaceable, leadSignal } from "./signals";
+import { detectSignals, effectivePlaceable, isPlaceable, leadSignal } from "./signals";
 import type { Assessment, Company, CuratedContact, Posting, ProtectedClient, Signal } from "./types";
 
 const INDUSTRY_LABEL: Record<string, string> = { fintech: "fintech", healthtech: "healthtech", b2b_saas: "B2B SaaS", other: "other" };
@@ -78,7 +78,8 @@ export function assessCompany(
   const lead = leadSignal(signals);
 
   // An ad that turns agencies away holds the whole company out: it hires through its own team.
-  const refusal = postings.find((p) => p.status === "open" && p.noAgency);
+  // Quote the refusal from an ML or data role's own ad when there is one; any open ad's refusal still counts.
+  const refusal = postings.filter((p) => p.status === "open" && p.noAgency).sort((a, b) => Number(isPlaceable(b)) - Number(isPlaceable(a)))[0];
   const notes = refusal ? [...fit.notes, `job ad says no agencies ("${refusal.noAgency!.slice(0, 120)}", ${refusal.title})`] : fit.notes;
   const fits = fit.fit && !refusal;
 

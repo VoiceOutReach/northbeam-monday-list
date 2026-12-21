@@ -76,6 +76,7 @@ describe("only roles Alex places pass, whatever the model said (PhysicsX, hypere
       ["Senior Model Developer", "ml"],
       ["Lead Data Scientist", "data"],
       ["Lead Machine Learning Scientist, Customer Operations", "ml"],
+      ["Data Science Lead (CV + ML)", "ml"],
       ["Applied AI Architect", "ml"],
       ["Forward Deployed Engineer - ML", "ml"],
       ["Solution Engineer ML/AI", "ml"],

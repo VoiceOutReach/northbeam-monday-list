@@ -50,8 +50,8 @@
     "title": "Senior Engineer, High Performance Data Systems",
     "location": "London",
     "snippet": "THE ROLE Most engineers never get to redesign core infrastructure for the next 100x of scale. On Foundations, that's the job. AI teams are generating video, images, 3D sensor data and documents faster than anyone's systems can keep up. Help us build the high-performance data systems behind the AI",
-    "placeable": true,
-    "note": "Senior engineer on data systems. Counts as a senior data engineer"
+    "placeable": false,
+    "note": "The ad is a distributed systems role in Rust, C++ and Go, not data engineering, so no (changed from yes in the 21 Dec review, after reading the ad)."
   },
   {
     "id": "8f8664c2-9196-48b1-8f97-078d10f97232",
