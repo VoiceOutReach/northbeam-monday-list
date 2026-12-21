@@ -55,6 +55,7 @@ export interface PostingRow {
   url: string | null;
   snippet: string;
   manager_hint: string | null;
+  no_agency: string | null;
   posted_at: string | null;
   first_posted_at: string | null;
   first_seen: string;
@@ -70,7 +71,7 @@ export interface PostingRow {
 }
 
 export const POSTING_COLS =
-  "id,company_id,ats_job_id,title,title_norm,location,url,snippet,manager_hint,posted_at,first_posted_at,first_seen,last_seen,closed_at,reopened_at,status,function,level,placeable,classify_reason,classify_hash";
+  "id,company_id,ats_job_id,title,title_norm,location,url,snippet,manager_hint,no_agency,posted_at,first_posted_at,first_seen,last_seen,closed_at,reopened_at,status,function,level,placeable,classify_reason,classify_hash";
 
 export function toPosting(r: PostingRow): Posting {
   return {
@@ -83,6 +84,7 @@ export function toPosting(r: PostingRow): Posting {
     url: r.url,
     snippet: r.snippet,
     managerHint: r.manager_hint,
+    noAgency: r.no_agency ?? null,
     postedAt: r.posted_at,
     firstPostedAt: r.first_posted_at,
     firstSeen: r.first_seen,

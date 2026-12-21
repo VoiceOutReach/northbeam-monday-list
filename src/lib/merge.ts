@@ -22,6 +22,7 @@ export interface PostingUpsert {
   department: string | null;
   snippet: string;
   manager_hint: string | null;
+  no_agency: string | null;
   posted_at: string | null;
   first_posted_at: string | null;
   last_seen: string;
@@ -66,6 +67,7 @@ export function mergeBoard(
       department: r.department,
       snippet: r.snippet,
       manager_hint: r.managerHint,
+      no_agency: r.noAgency,
       posted_at: r.postedAt,
       // Keep the earliest publish date: if a board republishes a job, this is how we see the repost.
       first_posted_at: minDate(ex?.first_posted_at ?? null, r.postedAt),

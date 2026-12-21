@@ -167,8 +167,8 @@
     "title": "Member of Technical Staff - ML Performance",
     "location": "New York / San Francisco",
     "snippet": "THE ROLE: We are looking for strong engineers with experience in making ML systems performant at scale. If you are interested in contributing to open-source projects and Modal’s container runtime to push language and diffusion models toward higher throughput and lower latency, we’d love to hear from",
-    "placeable": true,
-    "note": "ML work, but 'Member of Technical Staff' I"
+    "placeable": false,
+    "note": "ML work, but 'Member of Technical Staff' gives no level and Alex places Senior, Staff and Principal, so no (changed from yes in the 21 Dec review)."
   },
   {
     "id": "d727f1ec-aeea-45b6-a8cb-ba0362fd02e7",
@@ -257,8 +257,8 @@
     "title": "Lead Machine Learning Scientist, Customer Operations",
     "location": "Cardiff, London or Remote (UK)",
     "snippet": "🚀 We’re on a mission to make money work for everyone. We’re waving goodbye to the complicated and confusing ways of traditional banking. After starting as a prepaid card, our product offering has grown a lot in the last 10 years in the UK. As well as personal and business bank accounts, we offer",
-    "placeable": true,
-    "note": "Lead ML scientist. Scientist, not engineer, but builds models"
+    "placeable": false,
+    "note": "Scientist, not engineer. Alex's roles list is engineers only, so no (changed from yes in the 21 Dec review)."
   },
   {
     "id": "1b5a00a4-d6bd-4ec7-8008-122f45699a04",

@@ -13,6 +13,8 @@ export interface RawPosting {
   snippet: string;
   /** A sentence naming who the role reports to or the hiring manager, if the ad has one. */
   managerHint: string | null;
+  /** The sentence where the ad turns agencies away ("No agency candidates"), read from the whole ad. */
+  noAgency: string | null;
 }
 
 export class BoardNotFound extends Error {}
@@ -63,11 +65,43 @@ export function snippetFrom(text: string, max = 300): string {
   return s.length > max ? s.slice(0, s.lastIndexOf(" ", max) > 0 ? s.lastIndexOf(" ", max) : max) : s;
 }
 
+/** Scam warnings mention recruiters and hiring managers, but never say who the hire reports to. */
+const SCAM_WARNING = /claiming to be|\bscam|fraudulent|phishing|impersonat/i;
+
+/** A role word after "report to": "the Manager of the ML Operations team", "our Head of ML", not "investors". */
+const REPORTS_TO =
+  /\breport(s|ed|ing)?\s+(in)?to\s+(the|our|a|an|your)?\s*[^.]{0,60}?\b(manager|head|lead|leader|director|vp|vice president|cto|ceo|coo|chief|gm|general manager|founders?|principal)\b/i;
+
 /** A sentence that says who the hire reports to, e.g. "You'll report to our Head of ML". */
 export function managerHintFrom(text: string): string | null {
   if (!text) return null;
-  const sentences = text.split(/(?<=[.!?])\s+/);
-  const hit = sentences.find((s) => /\b(report(s|ing)? (in)?to|hiring manager|line manager|work(ing)? directly with (our|the) (cto|head|vp|director))\b/i.test(s));
+  const sentences = text.split(/(?<=[.!?])\s+/).filter((s) => !SCAM_WARNING.test(s));
+  const hit = sentences.find(
+    (s) => REPORTS_TO.test(s) || /\b(hiring manager|line manager)\b/i.test(s) || /\bwork(ing)? directly with (our|the) (cto|head|vp|director)\b/i.test(s),
+  );
+  return hit ? hit.slice(0, 220).trim() : null;
+}
+
+/**
+ * Ads that turn agencies away. Alex's brief: "Half of what I send goes to companies that ... only hire
+ * through their own team." These lines are usually at the very end of an ad, so they are read from the
+ * whole text, never the snippet. "High agency" (a trait) does not match: every pattern needs a refusal.
+ */
+const AGENCY = String.raw`(recruitment |recruiting |staffing |external |third[- ]party )?(agenc(y|ies)|recruiters?|search firms?|headhunters?)`;
+const NO_AGENCY: RegExp[] = [
+  // "No agency candidates", "No agencies, please": the refusal is the whole line or sentence, so "no agency fees" in a product pitch does not match.
+  new RegExp(String.raw`\bno ${AGENCY}(\s+(candidates|submissions|calls|cvs|resumes|applications|contact|enquiries|inquiries))?,?(\s+please)?\s*([.!;:)(]|$)`, "i"),
+  new RegExp(String.raw`\b(do(es)?\s+not|don['’]t|will\s+not|won['’]t|cannot|can['’]t|not)\s+(accept(ing)?|work(ing)?\s+with|engag(e|ing)|us(e|ing)|consider(ing)?|respond(ing)?\s+to|pay(ing)?)\b[^.]{0,80}?\b${AGENCY}\b`, "i"),
+  new RegExp(String.raw`\bunsolicited\s+(resumes?|cvs?|candidates?|submissions?|applications?|profiles?)\b[^.]{0,100}?\b(agenc(y|ies)|recruit\w*|third[- ]part(y|ies)|search firms?)\b`, "i"),
+  new RegExp(String.raw`\b${AGENCY}\b[^.]{0,80}?\b(will not be (accepted|considered|paid)|not be liable|are not accepted|is not accepted|no fees?|do(es)? not accept|don['’]t accept)\b`, "i"),
+  /\bprincipals only\b/i,
+];
+
+export function noAgencyFrom(text: string): string | null {
+  if (!text) return null;
+  // Split on sentence ends and line breaks: "No agency candidates" is often a bare line in a list.
+  const sentences = text.split(/(?<=[.!?])\s+|\s*\n+\s*/);
+  const hit = sentences.find((s) => NO_AGENCY.some((re) => re.test(s.trim())));
   return hit ? hit.slice(0, 220).trim() : null;
 }
 

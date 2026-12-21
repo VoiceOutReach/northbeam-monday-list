@@ -23,6 +23,8 @@ export interface Posting {
   url: string | null;
   snippet: string;
   managerHint: string | null;
+  /** The ad's own words turning agencies away, if it has any. A company with one is held out. */
+  noAgency: string | null;
   /** Latest publish date the board reports. */
   postedAt: string | null;
   /** Earliest publish date we have ever seen for this posting (kept when a board republishes). */
@@ -51,6 +53,8 @@ export interface Signal {
   count?: number;
   /** Volume: date of the earliest role in the window. Repost: the date the role first went up. */
   since?: string;
+  /** Volume: what kind of roles were counted, for copy ("ML engineering", "ML and data engineering"). */
+  label?: string;
 }
 
 export interface ProtectedClient {

@@ -1105,10 +1105,10 @@
     "token": "tennr",
     "industry": "healthtech",
     "stage": "C",
-    "headcount": 300,
+    "headcount": 360,
     "city": "New York",
     "country": "US",
-    "note": "Headcount corrected 18 Dec 2026: YC page lists a team of 302"
+    "note": "Re-checked 21 Dec 2026: about 360 staff (TipRanks, 14 Dec 2026)."
   },
   {
     "name": "Hebbia",
@@ -1214,11 +1214,11 @@
     "ats": "greenhouse",
     "token": "garnerhealth",
     "industry": "healthtech",
-    "stage": "C",
-    "headcount": 250,
+    "stage": "D+",
+    "headcount": 480,
     "city": "New York",
     "country": "US",
-    "note": "Board checked 17 Dec 2026: open roles listed"
+    "note": "Re-checked 21 Dec 2026: raised a $118m Series D in February 2026 (Kleiner Perkins), about 480 staff, so outside Series A to C."
   },
   {
     "name": "Cohere Health",
@@ -1610,11 +1610,11 @@
     "ats": "ashby",
     "token": "rillet",
     "industry": "fintech",
-    "stage": "B",
-    "headcount": 80,
+    "stage": "C",
+    "headcount": 190,
     "city": "New York",
     "country": "US",
-    "note": "Board checked 17 Dec 2026: open roles listed"
+    "note": "Re-checked 21 Dec 2026: $100m Series C in August 2026, about 190 staff."
   },
   {
     "name": "Extend",

@@ -1,4 +1,4 @@
-import { BoardNotFound, getJson, managerHintFrom, snippetFrom, toIsoDate, type RawPosting } from "./common";
+import { BoardNotFound, getJson, managerHintFrom, noAgencyFrom, snippetFrom, toIsoDate, type RawPosting } from "./common";
 
 interface AshbyJob {
   id: string;
@@ -21,7 +21,8 @@ export async function fetchAshby(token: string): Promise<RawPosting[]> {
   return body.jobs
     .filter((j) => j.isListed !== false)
     .map((j) => {
-      const text = (j.descriptionPlain ?? "").replace(/\s+/g, " ");
+      const plain = j.descriptionPlain ?? "";
+      const text = plain.replace(/\s+/g, " ");
       const locs = [j.location, ...(j.secondaryLocations ?? []).map((s) => s.location)].filter(Boolean);
       const loc = locs.join(" / ") + (j.isRemote && !/remote/i.test(locs.join(" ")) ? " (Remote)" : "");
       return {
@@ -33,6 +34,8 @@ export async function fetchAshby(token: string): Promise<RawPosting[]> {
         department: j.department ?? j.team ?? null,
         snippet: snippetFrom(text),
         managerHint: managerHintFrom(text),
+        // Read with its line breaks: the refusal is often a bare line.
+        noAgency: noAgencyFrom(plain),
       };
     });
 }

@@ -1,4 +1,4 @@
-import { BoardNotFound, getJson, htmlToText, managerHintFrom, snippetFrom, toIsoDate, type RawPosting } from "./common";
+import { BoardNotFound, getJson, htmlToText, managerHintFrom, noAgencyFrom, snippetFrom, toIsoDate, type RawPosting } from "./common";
 
 interface GhJob {
   id: number;
@@ -36,6 +36,7 @@ export async function fetchGreenhouse(token: string): Promise<RawPosting[]> {
       department: j.departments?.[0]?.name ?? null,
       snippet: snippetFrom(text),
       managerHint: managerHintFrom(text),
+      noAgency: noAgencyFrom(text),
     };
   });
 }

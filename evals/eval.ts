@@ -14,7 +14,7 @@ const report = await runEval(labels, process.argv[2]);
 writeFileSync(new URL("./results.json", import.meta.url), JSON.stringify(report, null, 2) + "\n");
 const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
 console.log(`${report.labels} labels (${report.positives} placeable), model ${report.model}`);
-for (const k of ["keyword", "classifier", "pipeline"] as const) {
+for (const k of ["keyword", "modelOnly", "classifier", "pipeline"] as const) {
   const s = report[k];
   console.log(`${k.padEnd(10)} precision ${pct(s.precision)}  recall ${pct(s.recall)}  f1 ${s.f1}  (tp ${s.tp}, fp ${s.fp}, fn ${s.fn})`);
 }

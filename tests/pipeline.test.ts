@@ -23,6 +23,7 @@ const posting = (over: Partial<Posting> = {}): Posting => ({
   url: `https://jobs.example.com/${n}`,
   snippet: "",
   managerHint: null,
+  noAgency: null,
   postedAt: "2026-12-07",
   firstPostedAt: "2026-12-07",
   firstSeen: "2026-12-10T00:00:00Z",
@@ -55,7 +56,8 @@ describe("signals", () => {
   });
 
   it("the same title posted again under a new id 21+ days later is a repost", () => {
-    const old = posting({ status: "closed", postedAt: "2026-09-20", firstPostedAt: "2026-09-20" });
+    // Taken down in October (last seen open then), posted again under a new id in December.
+    const old = posting({ status: "closed", postedAt: "2026-09-20", firstPostedAt: "2026-09-20", lastSeen: "2026-10-20T00:00:00Z", closedAt: "2026-10-27T00:00:00Z" });
     const again = posting({ postedAt: "2026-12-04", firstPostedAt: "2026-12-04" });
     expect(detectSignals(company(), [old, again], RUN, WEEK).map((x) => x.type)).toContain("repost");
   });
@@ -68,18 +70,25 @@ describe("signals", () => {
   });
 
   it("10 days apart is not a repost", () => {
-    const a = posting({ status: "closed", postedAt: "2026-11-27", firstPostedAt: "2026-11-27" });
+    const a = posting({ status: "closed", postedAt: "2026-11-27", firstPostedAt: "2026-11-27", lastSeen: "2026-12-01T00:00:00Z" });
     const b = posting({ postedAt: "2026-12-07", firstPostedAt: "2026-12-07" });
     expect(detectSignals(company(), [a, b], RUN, WEEK).map((x) => x.type)).not.toContain("repost");
   });
 
-  it("4 roles in one function within 30 days is a volume signal", () => {
-    const eng = ["Backend Engineer", "Frontend Engineer", "Product Engineer", "Platform Engineer"].map((t, i) =>
-      posting({ title: t, titleNorm: t.toLowerCase(), function: "software", level: "mid", placeable: false, postedAt: `2026-12-0${i + 2}`, firstPostedAt: `2026-12-0${i + 2}` }),
+  it("4 ML engineering roles in Alex's places within 30 days is a volume signal", () => {
+    const team = ["ML Engineer", "ML Engineer, Search", "ML Engineer, Ranking", "MLOps Engineer"].map((t, i) =>
+      posting({ title: t, titleNorm: t.toLowerCase(), function: "ml", level: "mid", placeable: false, postedAt: `2026-12-0${i + 2}`, firstPostedAt: `2026-12-0${i + 2}` }),
     );
-    const s = detectSignals(company(), eng, RUN, WEEK);
+    const s = detectSignals(company(), team, RUN, WEEK);
     expect(s).toHaveLength(1);
-    expect(s[0]).toMatchObject({ type: "volume", count: 4 });
+    expect(s[0]).toMatchObject({ type: "volume", count: 4, label: "ML engineering" });
+  });
+
+  it("4 general engineering roles are not a signal: Alex only places ML and data engineers", () => {
+    const eng = ["Backend Engineer", "Frontend Engineer", "Product Engineer", "Platform Engineer"].map((t, i) =>
+      posting({ title: t, titleNorm: t.toLowerCase(), function: "software", level: "senior", placeable: false, postedAt: `2026-12-0${i + 2}`, firstPostedAt: `2026-12-0${i + 2}` }),
+    );
+    expect(detectSignals(company(), eng, RUN, WEEK)).toEqual([]);
   });
 
   it("a Data Engineer only counts when an ML role is also open", () => {
@@ -121,7 +130,7 @@ describe("lists, protection and the top 20", () => {
     const open = assessCompany(company({ id: "a", name: "OpenCo" }), [posting({ companyId: "a" })], ctx);
     const vol = assessCompany(
       company({ id: "b", name: "VolCo" }),
-      ["A", "B", "C", "D"].map((t, i) => posting({ companyId: "b", title: `${t} Engineer`, titleNorm: `${t} engineer`, function: "software", placeable: false, postedAt: `2026-12-1${i}`, firstPostedAt: `2026-12-1${i}` })),
+      ["Search", "Ranking", "Fraud", "Pricing"].map((t, i) => posting({ companyId: "b", title: `ML Engineer, ${t}`, titleNorm: `ml engineer ${t.toLowerCase()}`, level: "mid", placeable: false, postedAt: `2026-12-1${i}`, firstPostedAt: `2026-12-1${i}` })),
       ctx,
     );
     expect(vol.list).toBe("other_signal");
@@ -152,27 +161,27 @@ describe("first messages follow the Part A copy rules", () => {
     expect(lintMessage(m)).toEqual([]);
   });
   it("a repost message gives the month the role first went up, not the month of the new post", () => {
-    const old = posting({ status: "closed", postedAt: "2026-02-20", firstPostedAt: "2026-02-20" });
+    const old = posting({ status: "closed", postedAt: "2026-02-20", firstPostedAt: "2026-02-20", lastSeen: "2026-03-01T00:00:00Z" });
     const again = posting({ postedAt: "2026-12-07", firstPostedAt: "2026-12-07" });
     const m = draftMessage(c, null, detectSignals(c, [old, again], RUN, WEEK));
-    expect(m).toContain("back up on 7 December, after first posting it in February.");
+    expect(m).toContain("Reflexivity put the Senior ML Engineer role in London back up on 7 December, after first posting it in February.");
   });
-  it("counts ML and data roles separately and leads with the ML role", () => {
+  it("never calls a data role an ML role, and leads with the ML role", () => {
     const ml = posting({ title: "Senior ML Engineer", titleNorm: "senior ml engineer", postedAt: "2026-12-05", firstPostedAt: "2026-12-05" });
     const de = posting({ title: "Senior Data Engineer", titleNorm: "senior data engineer", function: "data", postedAt: "2026-12-15", firstPostedAt: "2026-12-15" });
     const m = draftMessage(c, null, detectSignals(c, [ml, de], RUN, WEEK));
-    expect(m).toContain("Reflexivity has 1 ML and 1 data role open in London, and the Senior ML Engineer role went up on 5 December.");
+    expect(m).toContain("Reflexivity has 2 ML and data engineering roles open in London, and the Senior ML Engineer role went up on 5 December.");
   });
   it("never puts a remote role in a city it isn't in", () => {
     const ny = company({ name: "Grow", hqCity: "New York", industry: "healthtech" });
     const remote = posting({ title: "Machine Learning Engineer", titleNorm: "machine learning engineer", location: "Remote" });
     const m = draftMessage(ny, null, detectSignals(ny, [remote], RUN, WEEK));
-    expect(m).toContain("Grow posted a remote Machine Learning Engineer role on 7 December.");
-    expect(m).toContain("healthtech teams in New York.");
+    expect(m).toContain("Grow posted a remote ML Engineer role on 7 December.");
+    expect(m).not.toContain("New York");
     expect(lintMessage(m)).toEqual([]);
   });
   it("step 1 asks to connect; step 2 opens on a fact, states the terms and asks for the call", () => {
-    const old = posting({ status: "closed", postedAt: "2026-02-20", firstPostedAt: "2026-02-20" });
+    const old = posting({ status: "closed", postedAt: "2026-02-20", firstPostedAt: "2026-02-20", lastSeen: "2026-03-01T00:00:00Z" });
     const again = posting({ postedAt: "2026-12-07", firstPostedAt: "2026-12-07" });
     const signals = detectSignals(c, [old, again], RUN, WEEK);
     const who = { name: "Sam Lee", title: "CTO", reason: "", source: null };
@@ -193,7 +202,7 @@ describe("first messages follow the Part A copy rules", () => {
 
 describe("weekly runs are safe to repeat", () => {
   const ids = { agencyId: "a", companyId: "c1", ats: "ashby" as const };
-  const raw = (id: string, postedAt = "2026-12-07"): RawPosting => ({ atsJobId: id, title: "Senior ML Engineer", location: "London", url: null, postedAt, department: null, snippet: "", managerHint: null });
+  const raw = (id: string, postedAt = "2026-12-07"): RawPosting => ({ atsJobId: id, title: "Senior ML Engineer", location: "London", url: null, postedAt, department: null, snippet: "", managerHint: null, noAgency: null });
 
   it("the same board twice gives the same rows and closes nothing", () => {
     const first = mergeBoard([raw("1"), raw("2")], [], ids, "2026-12-17T07:00:00Z");

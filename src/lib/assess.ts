@@ -51,9 +51,12 @@ export function score(company: Company, signals: Signal[], runDate: Date, namedC
     parts.push("reposted, so not filled the first time");
   }
   const vol = signals.filter((x) => x.type === "volume");
-  for (const v of vol) s += v.fn === "software" ? 4 : 10;
+  s += vol.length * 10;
   if (vol.length) parts.push(vol.map((v) => v.detail).join("; "));
-  if (places(company.hqCity).some((p) => p === "london" || p === "manchester")) s += 6;
+  // UK first (call notes): rank by where the role itself is, so a UK role always sits above a US one.
+  const lead = [...open, ...signals.filter((x) => x.type !== "open_role")][0];
+  const where = places(lead?.posting?.location ?? company.hqCity);
+  if (where.some((p) => p === "london" || p === "manchester" || p === "uk_remote")) s += 25;
   s += { A: 3, B: 4, C: 2 }[company.stage as "A" | "B" | "C"] ?? 0;
   if (company.industry === "fintech" || company.industry === "healthtech") s += 4;
   if (namedContact) s += 3;
@@ -74,8 +77,13 @@ export function assessCompany(
   const until = protectedUntil(company.name, ctx.protectedClients, ctx.runDate);
   const lead = leadSignal(signals);
 
-  const base: Assessment = { company, list, icpFit: fit.fit, icpNotes: fit.notes, protectedUntil: until, signals, lead, score: 0, scoreReason: "", checkFirst: [...fit.checks], contact: null, message: null, followUp: null };
-  if (until || !fit.fit || list === "no_signal") return base;
+  // An ad that turns agencies away holds the whole company out: it hires through its own team.
+  const refusal = postings.find((p) => p.status === "open" && p.noAgency);
+  const notes = refusal ? [...fit.notes, `job ad says no agencies ("${refusal.noAgency!.slice(0, 120)}", ${refusal.title})`] : fit.notes;
+  const fits = fit.fit && !refusal;
+
+  const base: Assessment = { company, list, icpFit: fits, icpNotes: notes, protectedUntil: until, signals, lead, score: 0, scoreReason: "", checkFirst: [...fit.checks], contact: null, message: null, followUp: null };
+  if (until || !fits || list === "no_signal") return base;
 
   const { contact, checkFirst } = pickContact(company, lead, ctx.contacts);
   base.contact = contact;

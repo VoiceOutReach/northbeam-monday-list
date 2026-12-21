@@ -1,4 +1,4 @@
-import { BoardNotFound, getJson, managerHintFrom, snippetFrom, toIsoDate, type RawPosting } from "./common";
+import { BoardNotFound, getJson, managerHintFrom, noAgencyFrom, snippetFrom, toIsoDate, type RawPosting } from "./common";
 
 interface LeverJob {
   id: string;
@@ -22,7 +22,8 @@ export async function fetchLever(token: string): Promise<RawPosting[]> {
   }
   if (!jobs) throw new BoardNotFound(`lever:${token}`);
   return jobs.map((j) => {
-    const text = [j.descriptionPlain ?? "", ...(j.lists ?? []).map((l) => `${l.text}. ${l.content.replace(/<[^>]+>/g, " ")}`)].join(" ").replace(/\s+/g, " ");
+    const plain = [j.descriptionPlain ?? "", ...(j.lists ?? []).map((l) => `${l.text}. ${l.content.replace(/<[^>]+>/g, "\n")}`)].join("\n");
+    const text = plain.replace(/\s+/g, " ");
     const locs = j.categories?.allLocations?.length ? j.categories.allLocations.join(" / ") : j.categories?.location;
     return {
       atsJobId: j.id,
@@ -33,6 +34,7 @@ export async function fetchLever(token: string): Promise<RawPosting[]> {
       department: j.categories?.team ?? null,
       snippet: snippetFrom(text),
       managerHint: managerHintFrom(text),
+      noAgency: noAgencyFrom(plain),
     };
   });
 }

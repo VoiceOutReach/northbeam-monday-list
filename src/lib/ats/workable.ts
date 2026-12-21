@@ -27,5 +27,7 @@ export async function fetchWorkable(token: string): Promise<RawPosting[]> {
     department: j.department ?? null,
     snippet: [j.department, j.function, j.experience].filter(Boolean).join(". "),
     managerHint: null,
+    // Workable's public widget has no description, so there is nothing to read.
+    noAgency: null,
   }));
 }

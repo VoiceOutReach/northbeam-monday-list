@@ -44,6 +44,9 @@ export interface EvalReport {
   labels: number;
   positives: number;
   keyword: Scores;
+  /** The model's answers alone, before the code checks. */
+  modelOnly: Scores;
+  /** Model plus the code checks: what the weekly run stores. */
   classifier: Scores;
   /** The real pipeline: free title prefilter first, model only for what passes it. */
   pipeline: Scores;
@@ -57,15 +60,16 @@ export async function runEval(labels: Label[], model = llmModel()): Promise<Eval
   const batches: Label[][] = [];
   for (let i = 0; i < labels.length; i += 8) batches.push(labels.slice(i, i + 8));
   let cost = 0, inTok = 0, outTok = 0;
-  const pred = new Map<string, { placeable: boolean; reason: string }>();
+  const pred = new Map<string, { placeable: boolean; modelPlaceable: boolean; reason: string }>();
   await mapLimit(batches, 4, async (b) => {
     const r = await classifyBatch(b.map((l) => ({ id: l.id, title: l.title, location: l.location, snippet: l.snippet })), model);
     cost += r.costUsd;
     inTok += r.inputTokens;
     outTok += r.outputTokens;
-    for (const x of r.results) pred.set(x.id, { placeable: x.placeable, reason: x.reason });
+    for (const x of r.results) pred.set(x.id, { placeable: x.placeable, modelPlaceable: x.modelPlaceable ?? x.placeable, reason: x.reason });
   });
   const kw = labels.map((l) => keywordBaseline(l.title).placeable);
+  const raw = labels.map((l) => pred.get(l.id)?.modelPlaceable ?? false);
   const md = labels.map((l) => pred.get(l.id)?.placeable ?? false);
   const pipe = labels.map((l, i) => mightBeMlOrData(l.title) && md[i]);
   const per100 = (x: number) => (x / labels.length) * 100;
@@ -74,6 +78,7 @@ export async function runEval(labels: Label[], model = llmModel()): Promise<Eval
     labels: labels.length,
     positives: labels.filter((l) => l.placeable).length,
     keyword: scores(labels.map((l, i) => [kw[i], l.placeable])),
+    modelOnly: scores(labels.map((l, i) => [raw[i], l.placeable])),
     classifier: scores(labels.map((l, i) => [md[i], l.placeable])),
     pipeline: scores(labels.map((l, i) => [pipe[i], l.placeable])),
     costPer100Usd: Math.round(per100(cost) * 1e5) / 1e5,
